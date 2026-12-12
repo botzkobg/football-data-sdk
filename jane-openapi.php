@@ -9,4 +9,7 @@ return [
     // The API sends UTC times like 2026-12-11T19:30:00Z
     'date-input-format' => 'Y-m-d\TH:i:sp',
     'date-format'       => 'Y-m-d\TH:i:sP',
+
+    // Generate PHP backed enums (e.g. Model\CompetitionType) for "enum" schemas
+    'enums-as-objects' => true,
 ];

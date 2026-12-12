@@ -12,9 +12,9 @@ class Booking implements AdditionalPropertiesInterface
      */
     public ?int $minute;
     /**
-     * @var TeamSummary|null
+     * @var TeamShort|null
      */
-    public ?TeamSummary $team;
+    public ?TeamShort $team;
     /**
      * @var PersonSummary|null
      */

@@ -12,9 +12,9 @@ class ListCompetitionsResponse implements AdditionalPropertiesInterface
      */
     public ?int $count;
     /**
-     * @var ListCompetitionsFilters|null
+     * @var ListCompetitionsFilters
      */
-    public ?ListCompetitionsFilters $filters;
+    public ListCompetitionsFilters $filters;
     /**
      * @var list<Competition>|null
      */

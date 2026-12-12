@@ -1,5 +1,5 @@
 {
-  "openapi": "3.1.0",
+  "openapi": "3.1.2",
   "info": {
     "title": "football-data.org API",
     "version": "v4",
@@ -1488,33 +1488,38 @@
           }
         }
       },
+      "CompetitionType": {
+        "type": "string",
+        "enum": [
+          "LEAGUE",
+          "LEAGUE_CUP",
+          "CUP",
+          "PLAYOFFS"
+        ]
+      },
+      "CompetitionPlan": {
+        "type": "string",
+        "enum": [
+          "TIER_ONE",
+          "TIER_TWO",
+          "TIER_THREE",
+          "TIER_FOUR"
+        ]
+      },
       "CompetitionSummary": {
         "type": "object",
         "properties": {
           "id": {
-            "type": [
-              "integer",
-              "null"
-            ]
+            "type": "integer"
           },
           "name": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": "string"
           },
           "code": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": "string"
           },
           "type": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Known values: LEAGUE, LEAGUE_CUP, CUP, PLAYOFFS."
+            "$ref": "#/components/schemas/CompetitionType"
           },
           "emblem": {
             "type": [
@@ -1522,29 +1527,27 @@
               "null"
             ]
           }
-        }
+        },
+        "required": [
+          "id",
+          "name",
+          "code",
+          "type",
+          "emblem"
+        ]
       },
       "Season": {
         "type": "object",
         "properties": {
           "id": {
-            "type": [
-              "integer",
-              "null"
-            ]
+            "type": "integer"
           },
           "startDate": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": "string",
             "format": "date"
           },
           "endDate": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": "string",
             "format": "date"
           },
           "currentMatchday": {
@@ -1556,86 +1559,64 @@
           "winner": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/Team"
+                "$ref": "#/components/schemas/TeamSummary"
               },
               {
                 "type": "null"
               }
             ]
           }
-        }
+        },
+        "required": [
+          "id",
+          "startDate",
+          "endDate",
+          "currentMatchday",
+          "winner"
+        ]
       },
       "Competition": {
         "type": "object",
         "properties": {
           "id": {
-            "type": [
-              "integer",
-              "null"
-            ]
+            "type": "integer"
           },
           "area": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/AreaSummary"
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "$ref": "#/components/schemas/AreaSummary"
           },
           "name": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": "string"
           },
           "code": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": "string"
           },
           "type": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Known values: LEAGUE, LEAGUE_CUP, CUP, PLAYOFFS."
+            "$ref": "#/components/schemas/CompetitionType"
           },
           "emblem": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": "string"
           },
           "plan": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Known values: TIER_ONE, TIER_TWO, TIER_THREE, TIER_FOUR."
-          },
-          "currentSeason": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/Season"
+                "$ref": "#/components/schemas/CompetitionPlan"
               },
               {
                 "type": "null"
               }
             ]
+          },
+          "currentSeason": {
+                "$ref": "#/components/schemas/Season"
           },
           "numberOfAvailableSeasons": {
             "type": [
-              "integer",
-              "null"
+              "integer"
             ]
           },
           "seasons": {
             "type": [
-              "array",
-              "null"
+              "array"
             ],
             "items": {
               "$ref": "#/components/schemas/Season"
@@ -1643,12 +1624,19 @@
           },
           "lastUpdated": {
             "type": [
-              "string",
-              "null"
+              "string"
             ],
             "format": "date-time"
           }
-        }
+        },
+        "required": [
+          "id",
+          "name",
+          "code",
+          "type",
+          "emblem",
+          "currentSeason"
+        ]
       },
       "Contract": {
         "type": "object",
@@ -1669,7 +1657,7 @@
           }
         }
       },
-      "TeamSummary": {
+      "TeamShort": {
         "type": "object",
         "properties": {
           "id": {
@@ -1683,26 +1671,39 @@
               "string",
               "null"
             ]
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      },
+      "TeamSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
           },
           "shortName": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": "string"
           },
           "tla": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": "string"
           },
           "crest": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": "string"
           }
-        }
+        },
+        "required": [
+          "id",
+          "name",
+          "shortName",
+          "tla",
+          "crest"
+        ]
       },
       "Team": {
         "type": "object",
@@ -2310,7 +2311,7 @@
           "team": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/TeamSummary"
+                "$ref": "#/components/schemas/TeamShort"
               },
               {
                 "type": "null"
@@ -2365,7 +2366,7 @@
           "team": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/TeamSummary"
+                "$ref": "#/components/schemas/TeamShort"
               },
               {
                 "type": "null"
@@ -2392,7 +2393,7 @@
           "team": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/TeamSummary"
+                "$ref": "#/components/schemas/TeamShort"
               },
               {
                 "type": "null"
@@ -2430,7 +2431,7 @@
           "team": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/TeamSummary"
+                "$ref": "#/components/schemas/TeamShort"
               },
               {
                 "type": "null"
@@ -3188,10 +3189,13 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "description": "Coma separated list of area IDs"
           }
         },
-        "description": "The filters applied to this request, as echoed by the API."
+        "required": [
+          "client"
+        ]
       },
       "GetCompetitionStandingsFilters": {
         "type": "object",
@@ -3557,14 +3561,7 @@
             ]
           },
           "filters": {
-            "oneOf": [
-              {
                 "$ref": "#/components/schemas/ListCompetitionsFilters"
-              },
-              {
-                "type": "null"
-              }
-            ]
           },
           "competitions": {
             "type": [

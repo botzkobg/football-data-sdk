@@ -22,9 +22,9 @@ class Goal implements AdditionalPropertiesInterface
      */
     public ?string $type;
     /**
-     * @var TeamSummary|null
+     * @var TeamShort|null
      */
-    public ?TeamSummary $team;
+    public ?TeamShort $team;
     /**
      * @var PersonSummary|null
      */

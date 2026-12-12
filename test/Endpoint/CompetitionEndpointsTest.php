@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace ScoreWiz\FootballDataSdk\Test\Endpoint;
 
 use ScoreWiz\FootballDataSdk\Model\Competition;
+use ScoreWiz\FootballDataSdk\Model\CompetitionPlan;
+use ScoreWiz\FootballDataSdk\Model\CompetitionType;
 use ScoreWiz\FootballDataSdk\Model\GetCompetitionMatchesResponse;
 use ScoreWiz\FootballDataSdk\Model\GetCompetitionScorersResponse;
 use ScoreWiz\FootballDataSdk\Model\GetCompetitionStandingsResponse;
@@ -12,6 +14,7 @@ use ScoreWiz\FootballDataSdk\Model\GetCompetitionTeamsResponse;
 use ScoreWiz\FootballDataSdk\Model\ListCompetitionsResponse;
 use ScoreWiz\FootballDataSdk\Model\OddsUnavailable;
 use ScoreWiz\FootballDataSdk\Model\Team;
+use ScoreWiz\FootballDataSdk\Model\TeamSummary;
 use ScoreWiz\FootballDataSdk\Test\ApiTestCase;
 
 final class CompetitionEndpointsTest extends ApiTestCase
@@ -27,17 +30,17 @@ final class CompetitionEndpointsTest extends ApiTestCase
 
         $brasileirao = $response->competitions[0];
         self::assertSame('BSA', $brasileirao->code);
-        self::assertSame('TIER_ONE', $brasileirao->plan);
+        self::assertSame(CompetitionType::League, $brasileirao->type);
+        self::assertSame(CompetitionPlan::TierOne, $brasileirao->plan);
         self::assertSame(10, $brasileirao->numberOfAvailableSeasons);
         self::assertSame('2026-01-28', $brasileirao->currentSeason->startDate->format('Y-m-d'));
         self::assertNull($brasileirao->currentSeason->winner);
 
         $euro = $response->competitions[1];
-        self::assertInstanceOf(Team::class, $euro->currentSeason->winner);
+        self::assertInstanceOf(TeamSummary::class, $euro->currentSeason->winner);
         self::assertSame('Spain', $euro->currentSeason->winner->name);
-        self::assertNull($euro->currentSeason->winner->venue);
 
-        self::assertSame('TIER_FOUR', $response->competitions[2]->plan);
+        self::assertSame(CompetitionPlan::TierFour, $response->competitions[2]->plan);
         self::assertNull($response->competitions[3]->area->flag);
     }
 
@@ -120,7 +123,7 @@ final class CompetitionEndpointsTest extends ApiTestCase
             ->getCompetitionMatches('CL', ['matchday' => 1, 'stage' => 'LEAGUE_STAGE']);
 
         $this->assertRequested('https://api.football-data.org/v4/competitions/CL/matches?matchday=1&stage=LEAGUE_STAGE');
-        self::assertSame('CUP', $response->competition->type);
+        self::assertSame(CompetitionType::Cup, $response->competition->type);
         self::assertSame('LEAGUE_STAGE', $response->matches[0]->stage);
     }
 

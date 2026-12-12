@@ -8,25 +8,25 @@ class TeamSummary implements AdditionalPropertiesInterface
 {
     use AdditionalAndPatternProperties;
     /**
-     * @var int|null
+     * @var int
      */
-    public ?int $id;
+    public int $id;
     /**
-     * @var string|null
+     * @var string
      */
-    public ?string $name;
+    public string $name;
     /**
-     * @var string|null
+     * @var string
      */
-    public ?string $shortName;
+    public string $shortName;
     /**
-     * @var string|null
+     * @var string
      */
-    public ?string $tla;
+    public string $tla;
     /**
-     * @var string|null
+     * @var string
      */
-    public ?string $crest;
+    public string $crest;
     public function definedProperties(): array
     {
         return ['id' => 'id', 'name' => 'name', 'shortName' => 'shortName', 'tla' => 'tla', 'crest' => 'crest'];

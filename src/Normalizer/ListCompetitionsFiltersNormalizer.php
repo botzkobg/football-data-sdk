@@ -75,15 +75,13 @@ class ListCompetitionsFiltersNormalizer implements DenormalizerInterface, Normal
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('client', get_object_vars($data)) && null !== ($data->client ?? null)) {
+        $value = $data->client;
+        if (is_string($data->client)) {
             $value = $data->client;
-            if (is_string($data->client)) {
-                $value = $data->client;
-            } elseif (is_null($data->client)) {
-                $value = $data->client;
-            }
-            $dataArray['client'] = $value;
+        } elseif (is_null($data->client)) {
+            $value = $data->client;
         }
+        $dataArray['client'] = $value;
         if (array_key_exists('areas', get_object_vars($data)) && null !== ($data->areas ?? null)) {
             $value_1 = $data->areas;
             if (is_string($data->areas)) {

@@ -12,6 +12,8 @@ class ListCompetitionsFilters implements AdditionalPropertiesInterface
      */
     public ?string $client;
     /**
+     * Coma separated list of area IDs
+     *
      * @var string|null
      */
     public ?string $areas;

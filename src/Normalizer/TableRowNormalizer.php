@@ -53,7 +53,7 @@ class TableRowNormalizer implements DenormalizerInterface, NormalizerInterface, 
         }
         if (\array_key_exists('team', $data) && $data['team'] !== null) {
             $value_1 = $data['team'];
-            if (is_array($data['team'])) {
+            if (is_array($data['team']) and \array_key_exists('id', $data['team']) and \array_key_exists('name', $data['team']) and \array_key_exists('shortName', $data['team']) and \array_key_exists('tla', $data['team']) and \array_key_exists('crest', $data['team'])) {
                 $value_1 = $this->denormalizer->denormalize($data['team'], \ScoreWiz\FootballDataSdk\Model\TeamSummary::class, 'json', $context);
             } elseif (is_null($data['team'])) {
                 $value_1 = $data['team'];

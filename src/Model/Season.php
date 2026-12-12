@@ -8,25 +8,25 @@ class Season implements AdditionalPropertiesInterface
 {
     use AdditionalAndPatternProperties;
     /**
-     * @var int|null
+     * @var int
      */
-    public ?int $id;
+    public int $id;
     /**
-     * @var \DateTime|null
+     * @var \DateTime
      */
-    public ?\DateTime $startDate;
+    public \DateTime $startDate;
     /**
-     * @var \DateTime|null
+     * @var \DateTime
      */
-    public ?\DateTime $endDate;
+    public \DateTime $endDate;
     /**
      * @var int|null
      */
     public ?int $currentMatchday;
     /**
-     * @var Team|null
+     * @var TeamSummary|null
      */
-    public ?Team $winner;
+    public ?TeamSummary $winner;
     public function definedProperties(): array
     {
         return ['id' => 'id', 'startDate' => 'startDate', 'endDate' => 'endDate', 'currentMatchday' => 'currentMatchday', 'winner' => 'winner'];

@@ -37,145 +37,65 @@ class CompetitionNormalizer implements DenormalizerInterface, NormalizerInterfac
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        if (\array_key_exists('id', $data) && $data['id'] !== null) {
-            $value = $data['id'];
-            if (is_int($data['id'])) {
-                $value = $data['id'];
-            } elseif (is_null($data['id'])) {
-                $value = $data['id'];
-            }
-            $object->id = $value;
+        if (\array_key_exists('id', $data)) {
+            $object->id = $data['id'];
             unset($data['id']);
         }
-        elseif (\array_key_exists('id', $data)) {
-            $object->id = null;
-            unset($data['id']);
-        }
-        if (\array_key_exists('area', $data) && $data['area'] !== null) {
-            $value_1 = $data['area'];
-            if (is_array($data['area'])) {
-                $value_1 = $this->denormalizer->denormalize($data['area'], \ScoreWiz\FootballDataSdk\Model\AreaSummary::class, 'json', $context);
-            } elseif (is_null($data['area'])) {
-                $value_1 = $data['area'];
-            }
-            $object->area = $value_1;
+        if (\array_key_exists('area', $data)) {
+            $object->area = $this->denormalizer->denormalize($data['area'], \ScoreWiz\FootballDataSdk\Model\AreaSummary::class, 'json', $context);
             unset($data['area']);
         }
-        elseif (\array_key_exists('area', $data)) {
-            $object->area = null;
-            unset($data['area']);
-        }
-        if (\array_key_exists('name', $data) && $data['name'] !== null) {
-            $value_2 = $data['name'];
-            if (is_string($data['name'])) {
-                $value_2 = $data['name'];
-            } elseif (is_null($data['name'])) {
-                $value_2 = $data['name'];
-            }
-            $object->name = $value_2;
+        if (\array_key_exists('name', $data)) {
+            $object->name = $data['name'];
             unset($data['name']);
         }
-        elseif (\array_key_exists('name', $data)) {
-            $object->name = null;
-            unset($data['name']);
-        }
-        if (\array_key_exists('code', $data) && $data['code'] !== null) {
-            $value_3 = $data['code'];
-            if (is_string($data['code'])) {
-                $value_3 = $data['code'];
-            } elseif (is_null($data['code'])) {
-                $value_3 = $data['code'];
-            }
-            $object->code = $value_3;
+        if (\array_key_exists('code', $data)) {
+            $object->code = $data['code'];
             unset($data['code']);
         }
-        elseif (\array_key_exists('code', $data)) {
-            $object->code = null;
-            unset($data['code']);
-        }
-        if (\array_key_exists('type', $data) && $data['type'] !== null) {
-            $value_4 = $data['type'];
-            if (is_string($data['type'])) {
-                $value_4 = $data['type'];
-            } elseif (is_null($data['type'])) {
-                $value_4 = $data['type'];
-            }
-            $object->type = $value_4;
+        if (\array_key_exists('type', $data)) {
+            $object->type = \ScoreWiz\FootballDataSdk\Model\CompetitionType::from($data['type']);
             unset($data['type']);
         }
-        elseif (\array_key_exists('type', $data)) {
-            $object->type = null;
-            unset($data['type']);
-        }
-        if (\array_key_exists('emblem', $data) && $data['emblem'] !== null) {
-            $value_5 = $data['emblem'];
-            if (is_string($data['emblem'])) {
-                $value_5 = $data['emblem'];
-            } elseif (is_null($data['emblem'])) {
-                $value_5 = $data['emblem'];
-            }
-            $object->emblem = $value_5;
-            unset($data['emblem']);
-        }
-        elseif (\array_key_exists('emblem', $data)) {
-            $object->emblem = null;
+        if (\array_key_exists('emblem', $data)) {
+            $object->emblem = $data['emblem'];
             unset($data['emblem']);
         }
         if (\array_key_exists('plan', $data) && $data['plan'] !== null) {
-            $value_6 = $data['plan'];
+            $value = $data['plan'];
             if (is_string($data['plan'])) {
-                $value_6 = $data['plan'];
+                $value = \ScoreWiz\FootballDataSdk\Model\CompetitionPlan::from($data['plan']);
             } elseif (is_null($data['plan'])) {
-                $value_6 = $data['plan'];
+                $value = $data['plan'];
             }
-            $object->plan = $value_6;
+            $object->plan = $value;
             unset($data['plan']);
         }
         elseif (\array_key_exists('plan', $data)) {
             $object->plan = null;
             unset($data['plan']);
         }
-        if (\array_key_exists('currentSeason', $data) && $data['currentSeason'] !== null) {
-            $value_7 = $data['currentSeason'];
-            if (is_array($data['currentSeason'])) {
-                $value_7 = $this->denormalizer->denormalize($data['currentSeason'], \ScoreWiz\FootballDataSdk\Model\Season::class, 'json', $context);
-            } elseif (is_null($data['currentSeason'])) {
-                $value_7 = $data['currentSeason'];
-            }
-            $object->currentSeason = $value_7;
+        if (\array_key_exists('currentSeason', $data)) {
+            $object->currentSeason = $this->denormalizer->denormalize($data['currentSeason'], \ScoreWiz\FootballDataSdk\Model\Season::class, 'json', $context);
             unset($data['currentSeason']);
         }
-        elseif (\array_key_exists('currentSeason', $data)) {
-            $object->currentSeason = null;
-            unset($data['currentSeason']);
-        }
-        if (\array_key_exists('numberOfAvailableSeasons', $data) && $data['numberOfAvailableSeasons'] !== null) {
-            $value_8 = $data['numberOfAvailableSeasons'];
+        if (\array_key_exists('numberOfAvailableSeasons', $data)) {
+            $value_1 = $data['numberOfAvailableSeasons'];
             if (is_int($data['numberOfAvailableSeasons'])) {
-                $value_8 = $data['numberOfAvailableSeasons'];
-            } elseif (is_null($data['numberOfAvailableSeasons'])) {
-                $value_8 = $data['numberOfAvailableSeasons'];
+                $value_1 = $data['numberOfAvailableSeasons'];
             }
-            $object->numberOfAvailableSeasons = $value_8;
+            $object->numberOfAvailableSeasons = $value_1;
             unset($data['numberOfAvailableSeasons']);
         }
-        elseif (\array_key_exists('numberOfAvailableSeasons', $data)) {
-            $object->numberOfAvailableSeasons = null;
-            unset($data['numberOfAvailableSeasons']);
-        }
-        if (\array_key_exists('seasons', $data) && $data['seasons'] !== null) {
+        if (\array_key_exists('seasons', $data)) {
             $values = [];
-            foreach ($data['seasons'] as $value_9) {
-                $values[] = $this->denormalizer->denormalize($value_9, \ScoreWiz\FootballDataSdk\Model\Season::class, 'json', $context);
+            foreach ($data['seasons'] as $value_2) {
+                $values[] = $this->denormalizer->denormalize($value_2, \ScoreWiz\FootballDataSdk\Model\Season::class, 'json', $context);
             }
             $object->seasons = $values;
             unset($data['seasons']);
         }
-        elseif (\array_key_exists('seasons', $data)) {
-            $object->seasons = null;
-            unset($data['seasons']);
-        }
-        if (\array_key_exists('lastUpdated', $data) && $data['lastUpdated'] !== null) {
+        if (\array_key_exists('lastUpdated', $data)) {
             $date = \DateTime::createFromFormat('Y-m-d\TH:i:sp', $data['lastUpdated']);
             if (false === $date) {
                 throw new \ScoreWiz\FootballDataSdk\Runtime\Normalizer\InvalidDateException($data['lastUpdated'], 'Y-m-d\TH:i:sp');
@@ -183,13 +103,9 @@ class CompetitionNormalizer implements DenormalizerInterface, NormalizerInterfac
             $object->lastUpdated = $date;
             unset($data['lastUpdated']);
         }
-        elseif (\array_key_exists('lastUpdated', $data)) {
-            $object->lastUpdated = null;
-            unset($data['lastUpdated']);
-        }
-        foreach ($data as $key => $value_10) {
+        foreach ($data as $key => $value_3) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_10;
+                $object[$key] = $value_3;
             }
         }
         return $object;
@@ -197,103 +113,47 @@ class CompetitionNormalizer implements DenormalizerInterface, NormalizerInterfac
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
-            $value = $data->id;
-            if (is_int($data->id)) {
-                $value = $data->id;
-            } elseif (is_null($data->id)) {
-                $value = $data->id;
-            }
-            $dataArray['id'] = $value;
-        }
+        $dataArray['id'] = $data->id;
         if (array_key_exists('area', get_object_vars($data)) && null !== ($data->area ?? null)) {
-            $value_1 = $data->area;
-            if (is_object($data->area)) {
-                $normalized = $this->normalizer->normalize($data->area, 'json', $context);
-                $value_1 = \is_iterable($normalized) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized) : $normalized;
-            } elseif (is_null($data->area)) {
-                $value_1 = $data->area;
-            }
-            $dataArray['area'] = $value_1;
+            $normalized = $this->normalizer->normalize($data->area, 'json', $context);
+            $dataArray['area'] = \is_iterable($normalized) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized) : $normalized;
         }
-        if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
-            $value_2 = $data->name;
-            if (is_string($data->name)) {
-                $value_2 = $data->name;
-            } elseif (is_null($data->name)) {
-                $value_2 = $data->name;
-            }
-            $dataArray['name'] = $value_2;
-        }
-        if (array_key_exists('code', get_object_vars($data)) && null !== ($data->code ?? null)) {
-            $value_3 = $data->code;
-            if (is_string($data->code)) {
-                $value_3 = $data->code;
-            } elseif (is_null($data->code)) {
-                $value_3 = $data->code;
-            }
-            $dataArray['code'] = $value_3;
-        }
-        if (array_key_exists('type', get_object_vars($data)) && null !== ($data->type ?? null)) {
-            $value_4 = $data->type;
-            if (is_string($data->type)) {
-                $value_4 = $data->type;
-            } elseif (is_null($data->type)) {
-                $value_4 = $data->type;
-            }
-            $dataArray['type'] = $value_4;
-        }
-        if (array_key_exists('emblem', get_object_vars($data)) && null !== ($data->emblem ?? null)) {
-            $value_5 = $data->emblem;
-            if (is_string($data->emblem)) {
-                $value_5 = $data->emblem;
-            } elseif (is_null($data->emblem)) {
-                $value_5 = $data->emblem;
-            }
-            $dataArray['emblem'] = $value_5;
-        }
+        $dataArray['name'] = $data->name;
+        $dataArray['code'] = $data->code;
+        $dataArray['type'] = $data->type->value;
+        $dataArray['emblem'] = $data->emblem;
         if (array_key_exists('plan', get_object_vars($data)) && null !== ($data->plan ?? null)) {
-            $value_6 = $data->plan;
-            if (is_string($data->plan)) {
-                $value_6 = $data->plan;
+            $value = $data->plan;
+            if ($data->plan instanceof \ScoreWiz\FootballDataSdk\Model\CompetitionPlan) {
+                $value = $data->plan->value;
             } elseif (is_null($data->plan)) {
-                $value_6 = $data->plan;
+                $value = $data->plan;
             }
-            $dataArray['plan'] = $value_6;
+            $dataArray['plan'] = $value;
         }
-        if (array_key_exists('currentSeason', get_object_vars($data)) && null !== ($data->currentSeason ?? null)) {
-            $value_7 = $data->currentSeason;
-            if (is_object($data->currentSeason)) {
-                $normalized_1 = $this->normalizer->normalize($data->currentSeason, 'json', $context);
-                $value_7 = \is_iterable($normalized_1) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized_1) : $normalized_1;
-            } elseif (is_null($data->currentSeason)) {
-                $value_7 = $data->currentSeason;
-            }
-            $dataArray['currentSeason'] = $value_7;
-        }
+        $normalized_1 = $data->currentSeason === null ? null : $this->normalizer->normalize($data->currentSeason, 'json', $context);
+        $dataArray['currentSeason'] = \is_iterable($normalized_1) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized_1) : $normalized_1;
         if (array_key_exists('numberOfAvailableSeasons', get_object_vars($data)) && null !== ($data->numberOfAvailableSeasons ?? null)) {
-            $value_8 = $data->numberOfAvailableSeasons;
+            $value_1 = $data->numberOfAvailableSeasons;
             if (is_int($data->numberOfAvailableSeasons)) {
-                $value_8 = $data->numberOfAvailableSeasons;
-            } elseif (is_null($data->numberOfAvailableSeasons)) {
-                $value_8 = $data->numberOfAvailableSeasons;
+                $value_1 = $data->numberOfAvailableSeasons;
             }
-            $dataArray['numberOfAvailableSeasons'] = $value_8;
+            $dataArray['numberOfAvailableSeasons'] = $value_1;
         }
         if (array_key_exists('seasons', get_object_vars($data)) && null !== ($data->seasons ?? null)) {
             $values = [];
-            foreach ($data->seasons as $value_9) {
-                $normalized_2 = $value_9 === null ? null : $this->normalizer->normalize($value_9, 'json', $context);
+            foreach ($data->seasons as $value_2) {
+                $normalized_2 = $value_2 === null ? null : $this->normalizer->normalize($value_2, 'json', $context);
                 $values[] = \is_iterable($normalized_2) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized_2) : $normalized_2;
             }
             $dataArray['seasons'] = $values;
         }
         if (array_key_exists('lastUpdated', get_object_vars($data)) && null !== ($data->lastUpdated ?? null)) {
-            $dataArray['lastUpdated'] = $data->lastUpdated?->format('Y-m-d\TH:i:sP');
+            $dataArray['lastUpdated'] = $data->lastUpdated->format('Y-m-d\TH:i:sP');
         }
-        foreach ($data->additionalPropertyEntries() as $key => $value_10) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_3) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_10;
+                $dataArray[$key] = $value_3;
             }
         }
         return $dataArray;

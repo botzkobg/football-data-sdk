@@ -12,9 +12,9 @@ class Penalty implements AdditionalPropertiesInterface
      */
     public ?PersonSummary $player;
     /**
-     * @var TeamSummary|null
+     * @var TeamShort|null
      */
-    public ?TeamSummary $team;
+    public ?TeamShort $team;
     /**
      * @var bool|null
      */

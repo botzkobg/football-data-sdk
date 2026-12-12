@@ -37,79 +37,39 @@ class CompetitionSummaryNormalizer implements DenormalizerInterface, NormalizerI
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        if (\array_key_exists('id', $data) && $data['id'] !== null) {
-            $value = $data['id'];
-            if (is_int($data['id'])) {
-                $value = $data['id'];
-            } elseif (is_null($data['id'])) {
-                $value = $data['id'];
-            }
-            $object->id = $value;
+        if (\array_key_exists('id', $data)) {
+            $object->id = $data['id'];
             unset($data['id']);
         }
-        elseif (\array_key_exists('id', $data)) {
-            $object->id = null;
-            unset($data['id']);
-        }
-        if (\array_key_exists('name', $data) && $data['name'] !== null) {
-            $value_1 = $data['name'];
-            if (is_string($data['name'])) {
-                $value_1 = $data['name'];
-            } elseif (is_null($data['name'])) {
-                $value_1 = $data['name'];
-            }
-            $object->name = $value_1;
+        if (\array_key_exists('name', $data)) {
+            $object->name = $data['name'];
             unset($data['name']);
         }
-        elseif (\array_key_exists('name', $data)) {
-            $object->name = null;
-            unset($data['name']);
-        }
-        if (\array_key_exists('code', $data) && $data['code'] !== null) {
-            $value_2 = $data['code'];
-            if (is_string($data['code'])) {
-                $value_2 = $data['code'];
-            } elseif (is_null($data['code'])) {
-                $value_2 = $data['code'];
-            }
-            $object->code = $value_2;
+        if (\array_key_exists('code', $data)) {
+            $object->code = $data['code'];
             unset($data['code']);
         }
-        elseif (\array_key_exists('code', $data)) {
-            $object->code = null;
-            unset($data['code']);
-        }
-        if (\array_key_exists('type', $data) && $data['type'] !== null) {
-            $value_3 = $data['type'];
-            if (is_string($data['type'])) {
-                $value_3 = $data['type'];
-            } elseif (is_null($data['type'])) {
-                $value_3 = $data['type'];
-            }
-            $object->type = $value_3;
-            unset($data['type']);
-        }
-        elseif (\array_key_exists('type', $data)) {
-            $object->type = null;
+        if (\array_key_exists('type', $data)) {
+            $object->type = \ScoreWiz\FootballDataSdk\Model\CompetitionType::from($data['type']);
             unset($data['type']);
         }
         if (\array_key_exists('emblem', $data) && $data['emblem'] !== null) {
-            $value_4 = $data['emblem'];
+            $value = $data['emblem'];
             if (is_string($data['emblem'])) {
-                $value_4 = $data['emblem'];
+                $value = $data['emblem'];
             } elseif (is_null($data['emblem'])) {
-                $value_4 = $data['emblem'];
+                $value = $data['emblem'];
             }
-            $object->emblem = $value_4;
+            $object->emblem = $value;
             unset($data['emblem']);
         }
         elseif (\array_key_exists('emblem', $data)) {
             $object->emblem = null;
             unset($data['emblem']);
         }
-        foreach ($data as $key => $value_5) {
+        foreach ($data as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_5;
+                $object[$key] = $value_1;
             }
         }
         return $object;
@@ -117,54 +77,20 @@ class CompetitionSummaryNormalizer implements DenormalizerInterface, NormalizerI
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
-            $value = $data->id;
-            if (is_int($data->id)) {
-                $value = $data->id;
-            } elseif (is_null($data->id)) {
-                $value = $data->id;
-            }
-            $dataArray['id'] = $value;
+        $dataArray['id'] = $data->id;
+        $dataArray['name'] = $data->name;
+        $dataArray['code'] = $data->code;
+        $dataArray['type'] = $data->type->value;
+        $value = $data->emblem;
+        if (is_string($data->emblem)) {
+            $value = $data->emblem;
+        } elseif (is_null($data->emblem)) {
+            $value = $data->emblem;
         }
-        if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
-            $value_1 = $data->name;
-            if (is_string($data->name)) {
-                $value_1 = $data->name;
-            } elseif (is_null($data->name)) {
-                $value_1 = $data->name;
-            }
-            $dataArray['name'] = $value_1;
-        }
-        if (array_key_exists('code', get_object_vars($data)) && null !== ($data->code ?? null)) {
-            $value_2 = $data->code;
-            if (is_string($data->code)) {
-                $value_2 = $data->code;
-            } elseif (is_null($data->code)) {
-                $value_2 = $data->code;
-            }
-            $dataArray['code'] = $value_2;
-        }
-        if (array_key_exists('type', get_object_vars($data)) && null !== ($data->type ?? null)) {
-            $value_3 = $data->type;
-            if (is_string($data->type)) {
-                $value_3 = $data->type;
-            } elseif (is_null($data->type)) {
-                $value_3 = $data->type;
-            }
-            $dataArray['type'] = $value_3;
-        }
-        if (array_key_exists('emblem', get_object_vars($data)) && null !== ($data->emblem ?? null)) {
-            $value_4 = $data->emblem;
-            if (is_string($data->emblem)) {
-                $value_4 = $data->emblem;
-            } elseif (is_null($data->emblem)) {
-                $value_4 = $data->emblem;
-            }
-            $dataArray['emblem'] = $value_4;
-        }
-        foreach ($data->additionalPropertyEntries() as $key => $value_5) {
+        $dataArray['emblem'] = $value;
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_5;
+                $dataArray[$key] = $value_1;
             }
         }
         return $dataArray;

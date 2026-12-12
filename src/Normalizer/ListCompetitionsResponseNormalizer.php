@@ -51,24 +51,14 @@ class ListCompetitionsResponseNormalizer implements DenormalizerInterface, Norma
             $object->count = null;
             unset($data['count']);
         }
-        if (\array_key_exists('filters', $data) && $data['filters'] !== null) {
-            $value_1 = $data['filters'];
-            if (is_array($data['filters'])) {
-                $value_1 = $this->denormalizer->denormalize($data['filters'], \ScoreWiz\FootballDataSdk\Model\ListCompetitionsFilters::class, 'json', $context);
-            } elseif (is_null($data['filters'])) {
-                $value_1 = $data['filters'];
-            }
-            $object->filters = $value_1;
-            unset($data['filters']);
-        }
-        elseif (\array_key_exists('filters', $data)) {
-            $object->filters = null;
+        if (\array_key_exists('filters', $data)) {
+            $object->filters = $this->denormalizer->denormalize($data['filters'], \ScoreWiz\FootballDataSdk\Model\ListCompetitionsFilters::class, 'json', $context);
             unset($data['filters']);
         }
         if (\array_key_exists('competitions', $data) && $data['competitions'] !== null) {
             $values = [];
-            foreach ($data['competitions'] as $value_2) {
-                $values[] = $this->denormalizer->denormalize($value_2, \ScoreWiz\FootballDataSdk\Model\Competition::class, 'json', $context);
+            foreach ($data['competitions'] as $value_1) {
+                $values[] = $this->denormalizer->denormalize($value_1, \ScoreWiz\FootballDataSdk\Model\Competition::class, 'json', $context);
             }
             $object->competitions = $values;
             unset($data['competitions']);
@@ -77,9 +67,9 @@ class ListCompetitionsResponseNormalizer implements DenormalizerInterface, Norma
             $object->competitions = null;
             unset($data['competitions']);
         }
-        foreach ($data as $key => $value_3) {
+        foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_3;
+                $object[$key] = $value_2;
             }
         }
         return $object;
@@ -97,26 +87,20 @@ class ListCompetitionsResponseNormalizer implements DenormalizerInterface, Norma
             $dataArray['count'] = $value;
         }
         if (array_key_exists('filters', get_object_vars($data)) && null !== ($data->filters ?? null)) {
-            $value_1 = $data->filters;
-            if (is_object($data->filters)) {
-                $normalized = $this->normalizer->normalize($data->filters, 'json', $context);
-                $value_1 = \is_iterable($normalized) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized) : $normalized;
-            } elseif (is_null($data->filters)) {
-                $value_1 = $data->filters;
-            }
-            $dataArray['filters'] = $value_1;
+            $normalized = $this->normalizer->normalize($data->filters, 'json', $context);
+            $dataArray['filters'] = \is_iterable($normalized) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('competitions', get_object_vars($data)) && null !== ($data->competitions ?? null)) {
             $values = [];
-            foreach ($data->competitions as $value_2) {
-                $normalized_1 = $value_2 === null ? null : $this->normalizer->normalize($value_2, 'json', $context);
+            foreach ($data->competitions as $value_1) {
+                $normalized_1 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
                 $values[] = \is_iterable($normalized_1) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized_1) : $normalized_1;
             }
             $dataArray['competitions'] = $values;
         }
-        foreach ($data->additionalPropertyEntries() as $key => $value_3) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_3;
+                $dataArray[$key] = $value_2;
             }
         }
         return $dataArray;

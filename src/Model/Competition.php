@@ -8,53 +8,49 @@ class Competition implements AdditionalPropertiesInterface
 {
     use AdditionalAndPatternProperties;
     /**
-     * @var int|null
+     * @var int
      */
-    public ?int $id;
+    public int $id;
     /**
-     * @var AreaSummary|null
+     * @var AreaSummary
      */
-    public ?AreaSummary $area;
+    public AreaSummary $area;
     /**
-     * @var string|null
+     * @var string
      */
-    public ?string $name;
+    public string $name;
     /**
-     * @var string|null
+     * @var string
      */
-    public ?string $code;
+    public string $code;
     /**
-     * Known values: LEAGUE, LEAGUE_CUP, CUP, PLAYOFFS.
-     *
-     * @var string|null
+     * @var CompetitionType
      */
-    public ?string $type;
+    public CompetitionType $type;
     /**
-     * @var string|null
+     * @var string
      */
-    public ?string $emblem;
+    public string $emblem;
     /**
-     * Known values: TIER_ONE, TIER_TWO, TIER_THREE, TIER_FOUR.
-     *
-     * @var string|null
+     * @var CompetitionPlan|null
      */
-    public ?string $plan;
+    public ?CompetitionPlan $plan;
     /**
-     * @var Season|null
+     * @var Season
      */
-    public ?Season $currentSeason;
+    public Season $currentSeason;
     /**
-     * @var int|null
+     * @var int
      */
-    public ?int $numberOfAvailableSeasons;
+    public int $numberOfAvailableSeasons;
     /**
-     * @var list<Season>|null
+     * @var list<Season>
      */
-    public ?array $seasons;
+    public array $seasons;
     /**
-     * @var \DateTime|null
+     * @var \DateTime
      */
-    public ?\DateTime $lastUpdated;
+    public \DateTime $lastUpdated;
     public function definedProperties(): array
     {
         return ['id' => 'id', 'area' => 'area', 'name' => 'name', 'code' => 'code', 'type' => 'type', 'emblem' => 'emblem', 'plan' => 'plan', 'currentSeason' => 'currentSeason', 'numberOfAvailableSeasons' => 'numberOfAvailableSeasons', 'seasons' => 'seasons', 'lastUpdated' => 'lastUpdated'];

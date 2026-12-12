@@ -81,8 +81,8 @@ class GoalNormalizer implements DenormalizerInterface, NormalizerInterface, Deno
         }
         if (\array_key_exists('team', $data) && $data['team'] !== null) {
             $value_3 = $data['team'];
-            if (is_array($data['team'])) {
-                $value_3 = $this->denormalizer->denormalize($data['team'], \ScoreWiz\FootballDataSdk\Model\TeamSummary::class, 'json', $context);
+            if (is_array($data['team']) and \array_key_exists('id', $data['team']) and \array_key_exists('name', $data['team'])) {
+                $value_3 = $this->denormalizer->denormalize($data['team'], \ScoreWiz\FootballDataSdk\Model\TeamShort::class, 'json', $context);
             } elseif (is_null($data['team'])) {
                 $value_3 = $data['team'];
             }

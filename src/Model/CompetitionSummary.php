@@ -8,23 +8,21 @@ class CompetitionSummary implements AdditionalPropertiesInterface
 {
     use AdditionalAndPatternProperties;
     /**
-     * @var int|null
+     * @var int
      */
-    public ?int $id;
+    public int $id;
     /**
-     * @var string|null
+     * @var string
      */
-    public ?string $name;
+    public string $name;
     /**
-     * @var string|null
+     * @var string
      */
-    public ?string $code;
+    public string $code;
     /**
-     * Known values: LEAGUE, LEAGUE_CUP, CUP, PLAYOFFS.
-     *
-     * @var string|null
+     * @var CompetitionType
      */
-    public ?string $type;
+    public CompetitionType $type;
     /**
      * @var string|null
      */

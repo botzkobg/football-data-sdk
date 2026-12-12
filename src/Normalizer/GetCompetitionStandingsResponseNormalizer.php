@@ -67,7 +67,7 @@ class GetCompetitionStandingsResponseNormalizer implements DenormalizerInterface
         }
         if (\array_key_exists('competition', $data) && $data['competition'] !== null) {
             $value_2 = $data['competition'];
-            if (is_array($data['competition'])) {
+            if (is_array($data['competition']) and \array_key_exists('id', $data['competition']) and \array_key_exists('name', $data['competition']) and \array_key_exists('code', $data['competition']) and (\array_key_exists('type', $data['competition']) and ($data['competition']['type'] == 'LEAGUE' or $data['competition']['type'] == 'LEAGUE_CUP' or $data['competition']['type'] == 'CUP' or $data['competition']['type'] == 'PLAYOFFS')) and \array_key_exists('emblem', $data['competition'])) {
                 $value_2 = $this->denormalizer->denormalize($data['competition'], \ScoreWiz\FootballDataSdk\Model\CompetitionSummary::class, 'json', $context);
             } elseif (is_null($data['competition'])) {
                 $value_2 = $data['competition'];
@@ -81,7 +81,7 @@ class GetCompetitionStandingsResponseNormalizer implements DenormalizerInterface
         }
         if (\array_key_exists('season', $data) && $data['season'] !== null) {
             $value_3 = $data['season'];
-            if (is_array($data['season'])) {
+            if (is_array($data['season']) and \array_key_exists('id', $data['season']) and \array_key_exists('startDate', $data['season']) and \array_key_exists('endDate', $data['season']) and \array_key_exists('currentMatchday', $data['season']) and \array_key_exists('winner', $data['season'])) {
                 $value_3 = $this->denormalizer->denormalize($data['season'], \ScoreWiz\FootballDataSdk\Model\Season::class, 'json', $context);
             } elseif (is_null($data['season'])) {
                 $value_3 = $data['season'];

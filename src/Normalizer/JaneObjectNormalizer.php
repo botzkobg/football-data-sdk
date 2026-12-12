@@ -32,6 +32,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \ScoreWiz\FootballDataSdk\Model\Contract::class => \ScoreWiz\FootballDataSdk\Normalizer\ContractNormalizer::class,
         
+        \ScoreWiz\FootballDataSdk\Model\TeamShort::class => \ScoreWiz\FootballDataSdk\Normalizer\TeamShortNormalizer::class,
+        
         \ScoreWiz\FootballDataSdk\Model\TeamSummary::class => \ScoreWiz\FootballDataSdk\Normalizer\TeamSummaryNormalizer::class,
         
         \ScoreWiz\FootballDataSdk\Model\Team::class => \ScoreWiz\FootballDataSdk\Normalizer\TeamNormalizer::class,
@@ -160,6 +162,7 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
             \ScoreWiz\FootballDataSdk\Normalizer\SeasonNormalizer::class => new \ScoreWiz\FootballDataSdk\Normalizer\SeasonNormalizer(),
             \ScoreWiz\FootballDataSdk\Normalizer\CompetitionNormalizer::class => new \ScoreWiz\FootballDataSdk\Normalizer\CompetitionNormalizer(),
             \ScoreWiz\FootballDataSdk\Normalizer\ContractNormalizer::class => new \ScoreWiz\FootballDataSdk\Normalizer\ContractNormalizer(),
+            \ScoreWiz\FootballDataSdk\Normalizer\TeamShortNormalizer::class => new \ScoreWiz\FootballDataSdk\Normalizer\TeamShortNormalizer(),
             \ScoreWiz\FootballDataSdk\Normalizer\TeamSummaryNormalizer::class => new \ScoreWiz\FootballDataSdk\Normalizer\TeamSummaryNormalizer(),
             \ScoreWiz\FootballDataSdk\Normalizer\TeamNormalizer::class => new \ScoreWiz\FootballDataSdk\Normalizer\TeamNormalizer(),
             \ScoreWiz\FootballDataSdk\Normalizer\PersonSummaryNormalizer::class => new \ScoreWiz\FootballDataSdk\Normalizer\PersonSummaryNormalizer(),
