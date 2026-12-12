@@ -8,9 +8,9 @@ class GetCompetitionMatchesFilters implements AdditionalPropertiesInterface
 {
     use AdditionalAndPatternProperties;
     /**
-     * @var string|null
+     * @var string
      */
-    public ?string $season;
+    public string $season;
     /**
      * @var string|null
      */

@@ -1506,6 +1506,88 @@
           "TIER_FOUR"
         ]
       },
+      "MatchStatus": {
+        "type": "string",
+        "enum": [
+          "SCHEDULED",
+          "TIMED",
+          "IN_PLAY",
+          "PAUSED",
+          "EXTRA_TIME",
+          "PENALTY_SHOOTOUT",
+          "FINISHED",
+          "SUSPENDED",
+          "POSTPONED",
+          "CANCELLED",
+          "AWARDED"
+        ]
+      },
+      "Stage": {
+        "type": "string",
+        "enum": [
+          "FINAL",
+          "THIRD_PLACE",
+          "SEMI_FINALS",
+          "QUARTER_FINALS",
+          "LAST_16",
+          "LAST_32",
+          "LAST_64",
+          "ROUND_4",
+          "ROUND_3",
+          "ROUND_2",
+          "ROUND_1",
+          "GROUP_STAGE",
+          "LEAGUE_STAGE",
+          "PRELIMINARY_ROUND",
+          "QUALIFICATION",
+          "QUALIFICATION_ROUND_1",
+          "QUALIFICATION_ROUND_2",
+          "QUALIFICATION_ROUND_3",
+          "PLAYOFF_ROUND_1",
+          "PLAYOFF_ROUND_2",
+          "PLAYOFFS",
+          "REGULAR_SEASON",
+          "CLAUSURA",
+          "APERTURA",
+          "CHAMPIONSHIP",
+          "CHAMPIONSHIP_ROUND",
+          "RELEGATION",
+          "RELEGATION_ROUND"
+        ]
+      },
+      "Group": {
+        "type": "string",
+        "enum": [
+          "GROUP_A",
+          "GROUP_B",
+          "GROUP_C",
+          "GROUP_D",
+          "GROUP_E",
+          "GROUP_F",
+          "GROUP_G",
+          "GROUP_H",
+          "GROUP_I",
+          "GROUP_J",
+          "GROUP_K",
+          "GROUP_L"
+        ]
+      },
+      "ScoreWinner": {
+        "type": "string",
+        "enum": [
+          "HOME_TEAM",
+          "AWAY_TEAM",
+          "DRAW"
+        ]
+      },
+      "ScoreDuration": {
+        "type": "string",
+        "enum": [
+          "REGULAR",
+          "EXTRA_TIME",
+          "PENALTY_SHOOTOUT"
+        ]
+      },
       "CompetitionSummary": {
         "type": "object",
         "properties": {
@@ -1607,7 +1689,7 @@
             ]
           },
           "currentSeason": {
-                "$ref": "#/components/schemas/Season"
+            "$ref": "#/components/schemas/Season"
           },
           "numberOfAvailableSeasons": {
             "type": [
@@ -1997,38 +2079,23 @@
         "type": "object",
         "properties": {
           "winner": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Known values: HOME_TEAM, AWAY_TEAM, DRAW."
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ScoreWinner"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "duration": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Known values: REGULAR, EXTRA_TIME, PENALTY_SHOOTOUT."
+            "$ref": "#/components/schemas/ScoreDuration"
           },
           "fullTime": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/ScoreLine"
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "$ref": "#/components/schemas/ScoreLine"
           },
           "halfTime": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/ScoreLine"
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "$ref": "#/components/schemas/ScoreLine"
           },
           "regularTime": {
             "oneOf": [
@@ -2464,111 +2531,52 @@
         "type": "object",
         "properties": {
           "area": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/AreaSummary"
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "$ref": "#/components/schemas/AreaSummary"
           },
           "competition": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/CompetitionSummary"
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "$ref": "#/components/schemas/CompetitionSummary"
           },
           "season": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Season"
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "$ref": "#/components/schemas/Season"
           },
           "id": {
-            "type": [
-              "integer",
-              "null"
-            ]
+            "type": "integer"
           },
           "utcDate": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": "string",
             "format": "date-time"
           },
           "status": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Known values: SCHEDULED, TIMED, IN_PLAY, PAUSED, EXTRA_TIME, PENALTY_SHOOTOUT, FINISHED, SUSPENDED, POSTPONED, CANCELLED, AWARDED."
+            "$ref": "#/components/schemas/MatchStatus"
           },
           "matchday": {
-            "type": [
-              "integer",
-              "null"
-            ]
+            "type": "integer"
           },
           "stage": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Known values: FINAL, THIRD_PLACE, SEMI_FINALS, QUARTER_FINALS, LAST_16, LAST_32, LAST_64, ROUND_4, ROUND_3, ROUND_2, ROUND_1, GROUP_STAGE, LEAGUE_STAGE, PRELIMINARY_ROUND, QUALIFICATION, QUALIFICATION_ROUND_1, QUALIFICATION_ROUND_2, QUALIFICATION_ROUND_3, PLAYOFF_ROUND_1, PLAYOFF_ROUND_2, PLAYOFFS, REGULAR_SEASON, CLAUSURA, APERTURA, CHAMPIONSHIP, CHAMPIONSHIP_ROUND, RELEGATION, RELEGATION_ROUND."
+            "$ref": "#/components/schemas/Stage"
           },
           "group": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Known values: GROUP_A, GROUP_B, GROUP_C, GROUP_D, GROUP_E, GROUP_F, GROUP_G, GROUP_H, GROUP_I, GROUP_J, GROUP_K, GROUP_L."
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Group"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "lastUpdated": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": "string",
             "format": "date-time"
           },
           "homeTeam": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/TeamSummary"
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "$ref": "#/components/schemas/TeamSummary"
           },
           "awayTeam": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/TeamSummary"
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "$ref": "#/components/schemas/TeamSummary"
           },
           "score": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Score"
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "$ref": "#/components/schemas/Score"
           },
           "odds": {
             "oneOf": [
@@ -2641,11 +2649,7 @@
             "format": "date-time"
           },
           "status": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Known values: SCHEDULED, TIMED, IN_PLAY, PAUSED, EXTRA_TIME, PENALTY_SHOOTOUT, FINISHED, SUSPENDED, POSTPONED, CANCELLED, AWARDED."
+            "$ref": "#/components/schemas/MatchStatus"
           },
           "matchday": {
             "type": [
@@ -2654,18 +2658,17 @@
             ]
           },
           "stage": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Known values: FINAL, THIRD_PLACE, SEMI_FINALS, QUARTER_FINALS, LAST_16, LAST_32, LAST_64, ROUND_4, ROUND_3, ROUND_2, ROUND_1, GROUP_STAGE, LEAGUE_STAGE, PRELIMINARY_ROUND, QUALIFICATION, QUALIFICATION_ROUND_1, QUALIFICATION_ROUND_2, QUALIFICATION_ROUND_3, PLAYOFF_ROUND_1, PLAYOFF_ROUND_2, PLAYOFFS, REGULAR_SEASON, CLAUSURA, APERTURA, CHAMPIONSHIP, CHAMPIONSHIP_ROUND, RELEGATION, RELEGATION_ROUND."
+            "$ref": "#/components/schemas/Stage"
           },
           "group": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Known values: GROUP_A, GROUP_B, GROUP_C, GROUP_D, GROUP_E, GROUP_F, GROUP_G, GROUP_H, GROUP_I, GROUP_J, GROUP_K, GROUP_L."
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Group"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "lastUpdated": {
             "type": [
@@ -2793,54 +2796,30 @@
         "type": "object",
         "properties": {
           "count": {
-            "type": [
-              "integer",
-              "null"
-            ]
+            "type": "integer"
           },
           "competitions": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": "string"
           },
           "first": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": "string",
             "format": "date"
           },
           "last": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": "string",
             "format": "date"
           },
           "played": {
-            "type": [
-              "integer",
-              "null"
-            ]
+            "type": "integer"
           },
           "wins": {
-            "type": [
-              "integer",
-              "null"
-            ]
+            "type": "integer"
           },
           "draws": {
-            "type": [
-              "integer",
-              "null"
-            ]
+            "type": "integer"
           },
           "losses": {
-            "type": [
-              "integer",
-              "null"
-            ]
+            "type": "integer"
           }
         },
         "required": [
@@ -2927,11 +2906,14 @@
         "type": "object",
         "properties": {
           "stage": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Known values: FINAL, THIRD_PLACE, SEMI_FINALS, QUARTER_FINALS, LAST_16, LAST_32, LAST_64, ROUND_4, ROUND_3, ROUND_2, ROUND_1, GROUP_STAGE, LEAGUE_STAGE, PRELIMINARY_ROUND, QUALIFICATION, QUALIFICATION_ROUND_1, QUALIFICATION_ROUND_2, QUALIFICATION_ROUND_3, PLAYOFF_ROUND_1, PLAYOFF_ROUND_2, PLAYOFFS, REGULAR_SEASON, CLAUSURA, APERTURA, CHAMPIONSHIP, CHAMPIONSHIP_ROUND, RELEGATION, RELEGATION_ROUND."
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Stage"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "type": {
             "type": [
@@ -2941,11 +2923,14 @@
             "description": "Known values: TOTAL, HOME, AWAY."
           },
           "group": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Known values: GROUP_A, GROUP_B, GROUP_C, GROUP_D, GROUP_E, GROUP_F, GROUP_G, GROUP_H, GROUP_I, GROUP_J, GROUP_K, GROUP_L."
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Group"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "table": {
             "type": [
@@ -3225,10 +3210,7 @@
         "type": "object",
         "properties": {
           "season": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": "string"
           },
           "matchday": {
             "type": [
@@ -3267,7 +3249,9 @@
             ]
           }
         },
-        "description": "The filters applied to this request, as echoed by the API."
+        "required": [
+          "season"
+        ]
       },
       "GetCompetitionTeamsFilters": {
         "type": "object",
@@ -3561,7 +3545,7 @@
             ]
           },
           "filters": {
-                "$ref": "#/components/schemas/ListCompetitionsFilters"
+            "$ref": "#/components/schemas/ListCompetitionsFilters"
           },
           "competitions": {
             "type": [
@@ -3632,24 +3616,10 @@
         "type": "object",
         "properties": {
           "filters": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/GetCompetitionMatchesFilters"
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "$ref": "#/components/schemas/GetCompetitionMatchesFilters"
           },
           "resultSet": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/ResultSet"
-              },
-              {
-                "type": "null"
-              }
-            ]
+            "$ref": "#/components/schemas/ResultSet"
           },
           "competition": {
             "oneOf": [

@@ -8,13 +8,13 @@ class GetCompetitionMatchesResponse implements AdditionalPropertiesInterface
 {
     use AdditionalAndPatternProperties;
     /**
-     * @var GetCompetitionMatchesFilters|null
+     * @var GetCompetitionMatchesFilters
      */
-    public ?GetCompetitionMatchesFilters $filters;
+    public GetCompetitionMatchesFilters $filters;
     /**
-     * @var ResultSet|null
+     * @var ResultSet
      */
-    public ?ResultSet $resultSet;
+    public ResultSet $resultSet;
     /**
      * @var CompetitionSummary|null
      */

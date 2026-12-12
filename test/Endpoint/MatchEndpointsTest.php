@@ -7,8 +7,11 @@ namespace ScoreWiz\FootballDataSdk\Test\Endpoint;
 use ScoreWiz\FootballDataSdk\Model\GetMatchHead2HeadResponse;
 use ScoreWiz\FootballDataSdk\Model\ListMatchesResponse;
 use ScoreWiz\FootballDataSdk\Model\MatchDetail;
+use ScoreWiz\FootballDataSdk\Model\MatchStatus;
 use ScoreWiz\FootballDataSdk\Model\OddsAvailable;
 use ScoreWiz\FootballDataSdk\Model\OddsUnavailable;
+use ScoreWiz\FootballDataSdk\Model\ScoreDuration;
+use ScoreWiz\FootballDataSdk\Model\ScoreWinner;
 use ScoreWiz\FootballDataSdk\Test\ApiTestCase;
 
 final class MatchEndpointsTest extends ApiTestCase
@@ -32,12 +35,12 @@ final class MatchEndpointsTest extends ApiTestCase
         self::assertSame('DEU', $match->area->code);
         self::assertSame('BL1', $match->competition->code);
         self::assertSame(2522, $match->season->id);
-        self::assertSame('TIMED', $match->status);
+        self::assertSame(MatchStatus::Timed, $match->status);
         self::assertSame(13, $match->matchday);
         self::assertNull($match->group);
         self::assertSame('Hamburger SV', $match->homeTeam->name);
         self::assertSame('S04', $match->awayTeam->tla);
-        self::assertSame('REGULAR', $match->score->duration);
+        self::assertSame(ScoreDuration::Regular, $match->score->duration);
         self::assertNull($match->score->halfTime->home);
         self::assertSame('REFEREE', $match->referees[0]->type);
 
@@ -54,7 +57,7 @@ final class MatchEndpointsTest extends ApiTestCase
         self::assertSame('2026-01-01T12:30:00+00:00', $match->utcDate->format(DATE_ATOM));
         self::assertNull($match->venue);
         self::assertSame('Wrexham AFC', $match->awayTeam->name);
-        self::assertSame('AWAY_TEAM', $match->score->winner);
+        self::assertSame(ScoreWinner::AwayTeam, $match->score->winner);
         self::assertSame(2, $match->score->fullTime->away);
         self::assertInstanceOf(OddsUnavailable::class, $match->odds);
         self::assertSame('Activate Odds-Package in User-Panel to retrieve odds.', $match->odds->msg);

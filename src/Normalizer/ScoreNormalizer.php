@@ -40,7 +40,7 @@ class ScoreNormalizer implements DenormalizerInterface, NormalizerInterface, Den
         if (\array_key_exists('winner', $data) && $data['winner'] !== null) {
             $value = $data['winner'];
             if (is_string($data['winner'])) {
-                $value = $data['winner'];
+                $value = \ScoreWiz\FootballDataSdk\Model\ScoreWinner::from($data['winner']);
             } elseif (is_null($data['winner'])) {
                 $value = $data['winner'];
             }
@@ -51,56 +51,26 @@ class ScoreNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             $object->winner = null;
             unset($data['winner']);
         }
-        if (\array_key_exists('duration', $data) && $data['duration'] !== null) {
-            $value_1 = $data['duration'];
-            if (is_string($data['duration'])) {
-                $value_1 = $data['duration'];
-            } elseif (is_null($data['duration'])) {
-                $value_1 = $data['duration'];
-            }
-            $object->duration = $value_1;
+        if (\array_key_exists('duration', $data)) {
+            $object->duration = \ScoreWiz\FootballDataSdk\Model\ScoreDuration::from($data['duration']);
             unset($data['duration']);
         }
-        elseif (\array_key_exists('duration', $data)) {
-            $object->duration = null;
-            unset($data['duration']);
-        }
-        if (\array_key_exists('fullTime', $data) && $data['fullTime'] !== null) {
-            $value_2 = $data['fullTime'];
-            if (is_array($data['fullTime'])) {
-                $value_2 = $this->denormalizer->denormalize($data['fullTime'], \ScoreWiz\FootballDataSdk\Model\ScoreLine::class, 'json', $context);
-            } elseif (is_null($data['fullTime'])) {
-                $value_2 = $data['fullTime'];
-            }
-            $object->fullTime = $value_2;
+        if (\array_key_exists('fullTime', $data)) {
+            $object->fullTime = $this->denormalizer->denormalize($data['fullTime'], \ScoreWiz\FootballDataSdk\Model\ScoreLine::class, 'json', $context);
             unset($data['fullTime']);
         }
-        elseif (\array_key_exists('fullTime', $data)) {
-            $object->fullTime = null;
-            unset($data['fullTime']);
-        }
-        if (\array_key_exists('halfTime', $data) && $data['halfTime'] !== null) {
-            $value_3 = $data['halfTime'];
-            if (is_array($data['halfTime'])) {
-                $value_3 = $this->denormalizer->denormalize($data['halfTime'], \ScoreWiz\FootballDataSdk\Model\ScoreLine::class, 'json', $context);
-            } elseif (is_null($data['halfTime'])) {
-                $value_3 = $data['halfTime'];
-            }
-            $object->halfTime = $value_3;
-            unset($data['halfTime']);
-        }
-        elseif (\array_key_exists('halfTime', $data)) {
-            $object->halfTime = null;
+        if (\array_key_exists('halfTime', $data)) {
+            $object->halfTime = $this->denormalizer->denormalize($data['halfTime'], \ScoreWiz\FootballDataSdk\Model\ScoreLine::class, 'json', $context);
             unset($data['halfTime']);
         }
         if (\array_key_exists('regularTime', $data) && $data['regularTime'] !== null) {
-            $value_4 = $data['regularTime'];
+            $value_1 = $data['regularTime'];
             if (is_array($data['regularTime'])) {
-                $value_4 = $this->denormalizer->denormalize($data['regularTime'], \ScoreWiz\FootballDataSdk\Model\ScoreLine::class, 'json', $context);
+                $value_1 = $this->denormalizer->denormalize($data['regularTime'], \ScoreWiz\FootballDataSdk\Model\ScoreLine::class, 'json', $context);
             } elseif (is_null($data['regularTime'])) {
-                $value_4 = $data['regularTime'];
+                $value_1 = $data['regularTime'];
             }
-            $object->regularTime = $value_4;
+            $object->regularTime = $value_1;
             unset($data['regularTime']);
         }
         elseif (\array_key_exists('regularTime', $data)) {
@@ -108,13 +78,13 @@ class ScoreNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             unset($data['regularTime']);
         }
         if (\array_key_exists('extraTime', $data) && $data['extraTime'] !== null) {
-            $value_5 = $data['extraTime'];
+            $value_2 = $data['extraTime'];
             if (is_array($data['extraTime'])) {
-                $value_5 = $this->denormalizer->denormalize($data['extraTime'], \ScoreWiz\FootballDataSdk\Model\ScoreLine::class, 'json', $context);
+                $value_2 = $this->denormalizer->denormalize($data['extraTime'], \ScoreWiz\FootballDataSdk\Model\ScoreLine::class, 'json', $context);
             } elseif (is_null($data['extraTime'])) {
-                $value_5 = $data['extraTime'];
+                $value_2 = $data['extraTime'];
             }
-            $object->extraTime = $value_5;
+            $object->extraTime = $value_2;
             unset($data['extraTime']);
         }
         elseif (\array_key_exists('extraTime', $data)) {
@@ -122,22 +92,22 @@ class ScoreNormalizer implements DenormalizerInterface, NormalizerInterface, Den
             unset($data['extraTime']);
         }
         if (\array_key_exists('penalties', $data) && $data['penalties'] !== null) {
-            $value_6 = $data['penalties'];
+            $value_3 = $data['penalties'];
             if (is_array($data['penalties'])) {
-                $value_6 = $this->denormalizer->denormalize($data['penalties'], \ScoreWiz\FootballDataSdk\Model\ScoreLine::class, 'json', $context);
+                $value_3 = $this->denormalizer->denormalize($data['penalties'], \ScoreWiz\FootballDataSdk\Model\ScoreLine::class, 'json', $context);
             } elseif (is_null($data['penalties'])) {
-                $value_6 = $data['penalties'];
+                $value_3 = $data['penalties'];
             }
-            $object->penalties = $value_6;
+            $object->penalties = $value_3;
             unset($data['penalties']);
         }
         elseif (\array_key_exists('penalties', $data)) {
             $object->penalties = null;
             unset($data['penalties']);
         }
-        foreach ($data as $key => $value_7) {
+        foreach ($data as $key => $value_4) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_7;
+                $object[$key] = $value_4;
             }
         }
         return $object;
@@ -146,68 +116,50 @@ class ScoreNormalizer implements DenormalizerInterface, NormalizerInterface, Den
     {
         $dataArray = [];
         $value = $data->winner;
-        if (is_string($data->winner)) {
-            $value = $data->winner;
+        if ($data->winner instanceof \ScoreWiz\FootballDataSdk\Model\ScoreWinner) {
+            $value = $data->winner->value;
         } elseif (is_null($data->winner)) {
             $value = $data->winner;
         }
         $dataArray['winner'] = $value;
-        $value_1 = $data->duration;
-        if (is_string($data->duration)) {
-            $value_1 = $data->duration;
-        } elseif (is_null($data->duration)) {
-            $value_1 = $data->duration;
-        }
-        $dataArray['duration'] = $value_1;
-        $value_2 = $data->fullTime;
-        if (is_object($data->fullTime)) {
-            $normalized = $this->normalizer->normalize($data->fullTime, 'json', $context);
-            $value_2 = \is_iterable($normalized) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized) : $normalized;
-        } elseif (is_null($data->fullTime)) {
-            $value_2 = $data->fullTime;
-        }
-        $dataArray['fullTime'] = $value_2;
-        $value_3 = $data->halfTime;
-        if (is_object($data->halfTime)) {
-            $normalized_1 = $this->normalizer->normalize($data->halfTime, 'json', $context);
-            $value_3 = \is_iterable($normalized_1) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized_1) : $normalized_1;
-        } elseif (is_null($data->halfTime)) {
-            $value_3 = $data->halfTime;
-        }
-        $dataArray['halfTime'] = $value_3;
+        $dataArray['duration'] = $data->duration->value;
+        $normalized = $data->fullTime === null ? null : $this->normalizer->normalize($data->fullTime, 'json', $context);
+        $dataArray['fullTime'] = \is_iterable($normalized) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized) : $normalized;
+        $normalized_1 = $data->halfTime === null ? null : $this->normalizer->normalize($data->halfTime, 'json', $context);
+        $dataArray['halfTime'] = \is_iterable($normalized_1) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized_1) : $normalized_1;
         if (array_key_exists('regularTime', get_object_vars($data)) && null !== ($data->regularTime ?? null)) {
-            $value_4 = $data->regularTime;
+            $value_1 = $data->regularTime;
             if (is_object($data->regularTime)) {
                 $normalized_2 = $this->normalizer->normalize($data->regularTime, 'json', $context);
-                $value_4 = \is_iterable($normalized_2) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized_2) : $normalized_2;
+                $value_1 = \is_iterable($normalized_2) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized_2) : $normalized_2;
             } elseif (is_null($data->regularTime)) {
-                $value_4 = $data->regularTime;
+                $value_1 = $data->regularTime;
             }
-            $dataArray['regularTime'] = $value_4;
+            $dataArray['regularTime'] = $value_1;
         }
         if (array_key_exists('extraTime', get_object_vars($data)) && null !== ($data->extraTime ?? null)) {
-            $value_5 = $data->extraTime;
+            $value_2 = $data->extraTime;
             if (is_object($data->extraTime)) {
                 $normalized_3 = $this->normalizer->normalize($data->extraTime, 'json', $context);
-                $value_5 = \is_iterable($normalized_3) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized_3) : $normalized_3;
+                $value_2 = \is_iterable($normalized_3) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized_3) : $normalized_3;
             } elseif (is_null($data->extraTime)) {
-                $value_5 = $data->extraTime;
+                $value_2 = $data->extraTime;
             }
-            $dataArray['extraTime'] = $value_5;
+            $dataArray['extraTime'] = $value_2;
         }
         if (array_key_exists('penalties', get_object_vars($data)) && null !== ($data->penalties ?? null)) {
-            $value_6 = $data->penalties;
+            $value_3 = $data->penalties;
             if (is_object($data->penalties)) {
                 $normalized_4 = $this->normalizer->normalize($data->penalties, 'json', $context);
-                $value_6 = \is_iterable($normalized_4) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized_4) : $normalized_4;
+                $value_3 = \is_iterable($normalized_4) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized_4) : $normalized_4;
             } elseif (is_null($data->penalties)) {
-                $value_6 = $data->penalties;
+                $value_3 = $data->penalties;
             }
-            $dataArray['penalties'] = $value_6;
+            $dataArray['penalties'] = $value_3;
         }
-        foreach ($data->additionalPropertyEntries() as $key => $value_7) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_4) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_7;
+                $dataArray[$key] = $value_4;
             }
         }
         return $dataArray;

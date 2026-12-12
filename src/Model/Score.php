@@ -8,25 +8,21 @@ class Score implements AdditionalPropertiesInterface
 {
     use AdditionalAndPatternProperties;
     /**
-     * Known values: HOME_TEAM, AWAY_TEAM, DRAW.
-     *
-     * @var string|null
+     * @var ScoreWinner|null
      */
-    public ?string $winner;
+    public ?ScoreWinner $winner;
     /**
-     * Known values: REGULAR, EXTRA_TIME, PENALTY_SHOOTOUT.
-     *
-     * @var string|null
+     * @var ScoreDuration
      */
-    public ?string $duration;
+    public ScoreDuration $duration;
     /**
-     * @var ScoreLine|null
+     * @var ScoreLine
      */
-    public ?ScoreLine $fullTime;
+    public ScoreLine $fullTime;
     /**
-     * @var ScoreLine|null
+     * @var ScoreLine
      */
-    public ?ScoreLine $halfTime;
+    public ScoreLine $halfTime;
     /**
      * @var ScoreLine|null
      */

@@ -6,6 +6,8 @@ namespace ScoreWiz\FootballDataSdk\Test\Endpoint;
 
 use ScoreWiz\FootballDataSdk\Model\GetTeamMatchesResponse;
 use ScoreWiz\FootballDataSdk\Model\ListTeamsResponse;
+use ScoreWiz\FootballDataSdk\Model\MatchStatus;
+use ScoreWiz\FootballDataSdk\Model\ScoreWinner;
 use ScoreWiz\FootballDataSdk\Model\Team;
 use ScoreWiz\FootballDataSdk\Test\ApiTestCase;
 
@@ -62,10 +64,10 @@ final class TeamEndpointsTest extends ApiTestCase
         self::assertSame(26, $resultSet->draws);
         self::assertSame(3, $resultSet->losses);
 
-        self::assertSame('DRAW', $response->matches[0]->score->winner);
+        self::assertSame(ScoreWinner::Draw, $response->matches[0]->score->winner);
 
         $upcoming = $response->matches[1];
-        self::assertSame('TIMED', $upcoming->status);
+        self::assertSame(MatchStatus::Timed, $upcoming->status);
         self::assertNull($upcoming->score->winner);
         self::assertNull($upcoming->score->fullTime->home);
         self::assertSame([], $upcoming->referees);

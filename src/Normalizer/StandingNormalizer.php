@@ -40,7 +40,7 @@ class StandingNormalizer implements DenormalizerInterface, NormalizerInterface, 
         if (\array_key_exists('stage', $data) && $data['stage'] !== null) {
             $value = $data['stage'];
             if (is_string($data['stage'])) {
-                $value = $data['stage'];
+                $value = \ScoreWiz\FootballDataSdk\Model\Stage::from($data['stage']);
             } elseif (is_null($data['stage'])) {
                 $value = $data['stage'];
             }
@@ -68,7 +68,7 @@ class StandingNormalizer implements DenormalizerInterface, NormalizerInterface, 
         if (\array_key_exists('group', $data) && $data['group'] !== null) {
             $value_2 = $data['group'];
             if (is_string($data['group'])) {
-                $value_2 = $data['group'];
+                $value_2 = \ScoreWiz\FootballDataSdk\Model\Group::from($data['group']);
             } elseif (is_null($data['group'])) {
                 $value_2 = $data['group'];
             }
@@ -103,8 +103,8 @@ class StandingNormalizer implements DenormalizerInterface, NormalizerInterface, 
         $dataArray = [];
         if (array_key_exists('stage', get_object_vars($data)) && null !== ($data->stage ?? null)) {
             $value = $data->stage;
-            if (is_string($data->stage)) {
-                $value = $data->stage;
+            if ($data->stage instanceof \ScoreWiz\FootballDataSdk\Model\Stage) {
+                $value = $data->stage->value;
             } elseif (is_null($data->stage)) {
                 $value = $data->stage;
             }
@@ -121,8 +121,8 @@ class StandingNormalizer implements DenormalizerInterface, NormalizerInterface, 
         }
         if (array_key_exists('group', get_object_vars($data)) && null !== ($data->group ?? null)) {
             $value_2 = $data->group;
-            if (is_string($data->group)) {
-                $value_2 = $data->group;
+            if ($data->group instanceof \ScoreWiz\FootballDataSdk\Model\Group) {
+                $value_2 = $data->group->value;
             } elseif (is_null($data->group)) {
                 $value_2 = $data->group;
             }

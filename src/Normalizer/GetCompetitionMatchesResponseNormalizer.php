@@ -37,42 +37,22 @@ class GetCompetitionMatchesResponseNormalizer implements DenormalizerInterface, 
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        if (\array_key_exists('filters', $data) && $data['filters'] !== null) {
-            $value = $data['filters'];
-            if (is_array($data['filters'])) {
-                $value = $this->denormalizer->denormalize($data['filters'], \ScoreWiz\FootballDataSdk\Model\GetCompetitionMatchesFilters::class, 'json', $context);
-            } elseif (is_null($data['filters'])) {
-                $value = $data['filters'];
-            }
-            $object->filters = $value;
+        if (\array_key_exists('filters', $data)) {
+            $object->filters = $this->denormalizer->denormalize($data['filters'], \ScoreWiz\FootballDataSdk\Model\GetCompetitionMatchesFilters::class, 'json', $context);
             unset($data['filters']);
         }
-        elseif (\array_key_exists('filters', $data)) {
-            $object->filters = null;
-            unset($data['filters']);
-        }
-        if (\array_key_exists('resultSet', $data) && $data['resultSet'] !== null) {
-            $value_1 = $data['resultSet'];
-            if (is_array($data['resultSet']) and \array_key_exists('count', $data['resultSet'])) {
-                $value_1 = $this->denormalizer->denormalize($data['resultSet'], \ScoreWiz\FootballDataSdk\Model\ResultSet::class, 'json', $context);
-            } elseif (is_null($data['resultSet'])) {
-                $value_1 = $data['resultSet'];
-            }
-            $object->resultSet = $value_1;
-            unset($data['resultSet']);
-        }
-        elseif (\array_key_exists('resultSet', $data)) {
-            $object->resultSet = null;
+        if (\array_key_exists('resultSet', $data)) {
+            $object->resultSet = $this->denormalizer->denormalize($data['resultSet'], \ScoreWiz\FootballDataSdk\Model\ResultSet::class, 'json', $context);
             unset($data['resultSet']);
         }
         if (\array_key_exists('competition', $data) && $data['competition'] !== null) {
-            $value_2 = $data['competition'];
+            $value = $data['competition'];
             if (is_array($data['competition']) and \array_key_exists('id', $data['competition']) and \array_key_exists('name', $data['competition']) and \array_key_exists('code', $data['competition']) and (\array_key_exists('type', $data['competition']) and ($data['competition']['type'] == 'LEAGUE' or $data['competition']['type'] == 'LEAGUE_CUP' or $data['competition']['type'] == 'CUP' or $data['competition']['type'] == 'PLAYOFFS')) and \array_key_exists('emblem', $data['competition'])) {
-                $value_2 = $this->denormalizer->denormalize($data['competition'], \ScoreWiz\FootballDataSdk\Model\CompetitionSummary::class, 'json', $context);
+                $value = $this->denormalizer->denormalize($data['competition'], \ScoreWiz\FootballDataSdk\Model\CompetitionSummary::class, 'json', $context);
             } elseif (is_null($data['competition'])) {
-                $value_2 = $data['competition'];
+                $value = $data['competition'];
             }
-            $object->competition = $value_2;
+            $object->competition = $value;
             unset($data['competition']);
         }
         elseif (\array_key_exists('competition', $data)) {
@@ -81,8 +61,8 @@ class GetCompetitionMatchesResponseNormalizer implements DenormalizerInterface, 
         }
         if (\array_key_exists('matches', $data) && $data['matches'] !== null) {
             $values = [];
-            foreach ($data['matches'] as $value_3) {
-                $values[] = $this->denormalizer->denormalize($value_3, \ScoreWiz\FootballDataSdk\Model\MatchSummary::class, 'json', $context);
+            foreach ($data['matches'] as $value_1) {
+                $values[] = $this->denormalizer->denormalize($value_1, \ScoreWiz\FootballDataSdk\Model\MatchSummary::class, 'json', $context);
             }
             $object->matches = $values;
             unset($data['matches']);
@@ -91,9 +71,9 @@ class GetCompetitionMatchesResponseNormalizer implements DenormalizerInterface, 
             $object->matches = null;
             unset($data['matches']);
         }
-        foreach ($data as $key => $value_4) {
+        foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_4;
+                $object[$key] = $value_2;
             }
         }
         return $object;
@@ -102,46 +82,34 @@ class GetCompetitionMatchesResponseNormalizer implements DenormalizerInterface, 
     {
         $dataArray = [];
         if (array_key_exists('filters', get_object_vars($data)) && null !== ($data->filters ?? null)) {
-            $value = $data->filters;
-            if (is_object($data->filters)) {
-                $normalized = $this->normalizer->normalize($data->filters, 'json', $context);
-                $value = \is_iterable($normalized) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized) : $normalized;
-            } elseif (is_null($data->filters)) {
-                $value = $data->filters;
-            }
-            $dataArray['filters'] = $value;
+            $normalized = $this->normalizer->normalize($data->filters, 'json', $context);
+            $dataArray['filters'] = \is_iterable($normalized) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized) : $normalized;
         }
         if (array_key_exists('resultSet', get_object_vars($data)) && null !== ($data->resultSet ?? null)) {
-            $value_1 = $data->resultSet;
-            if (is_object($data->resultSet)) {
-                $normalized_1 = $this->normalizer->normalize($data->resultSet, 'json', $context);
-                $value_1 = \is_iterable($normalized_1) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized_1) : $normalized_1;
-            } elseif (is_null($data->resultSet)) {
-                $value_1 = $data->resultSet;
-            }
-            $dataArray['resultSet'] = $value_1;
+            $normalized_1 = $this->normalizer->normalize($data->resultSet, 'json', $context);
+            $dataArray['resultSet'] = \is_iterable($normalized_1) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         if (array_key_exists('competition', get_object_vars($data)) && null !== ($data->competition ?? null)) {
-            $value_2 = $data->competition;
+            $value = $data->competition;
             if (is_object($data->competition)) {
                 $normalized_2 = $this->normalizer->normalize($data->competition, 'json', $context);
-                $value_2 = \is_iterable($normalized_2) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized_2) : $normalized_2;
+                $value = \is_iterable($normalized_2) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized_2) : $normalized_2;
             } elseif (is_null($data->competition)) {
-                $value_2 = $data->competition;
+                $value = $data->competition;
             }
-            $dataArray['competition'] = $value_2;
+            $dataArray['competition'] = $value;
         }
         if (array_key_exists('matches', get_object_vars($data)) && null !== ($data->matches ?? null)) {
             $values = [];
-            foreach ($data->matches as $value_3) {
-                $normalized_3 = $value_3 === null ? null : $this->normalizer->normalize($value_3, 'json', $context);
+            foreach ($data->matches as $value_1) {
+                $normalized_3 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
                 $values[] = \is_iterable($normalized_3) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized_3) : $normalized_3;
             }
             $dataArray['matches'] = $values;
         }
-        foreach ($data->additionalPropertyEntries() as $key => $value_4) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_4;
+                $dataArray[$key] = $value_2;
             }
         }
         return $dataArray;

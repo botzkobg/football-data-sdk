@@ -8,37 +8,37 @@ class ResultSet implements AdditionalPropertiesInterface
 {
     use AdditionalAndPatternProperties;
     /**
-     * @var int|null
+     * @var int
      */
-    public ?int $count;
+    public int $count;
     /**
-     * @var string|null
+     * @var string
      */
-    public ?string $competitions;
+    public string $competitions;
     /**
-     * @var \DateTime|null
+     * @var \DateTime
      */
-    public ?\DateTime $first;
+    public \DateTime $first;
     /**
-     * @var \DateTime|null
+     * @var \DateTime
      */
-    public ?\DateTime $last;
+    public \DateTime $last;
     /**
-     * @var int|null
+     * @var int
      */
-    public ?int $played;
+    public int $played;
     /**
-     * @var int|null
+     * @var int
      */
-    public ?int $wins;
+    public int $wins;
     /**
-     * @var int|null
+     * @var int
      */
-    public ?int $draws;
+    public int $draws;
     /**
-     * @var int|null
+     * @var int
      */
-    public ?int $losses;
+    public int $losses;
     public function definedProperties(): array
     {
         return ['count' => 'count', 'competitions' => 'competitions', 'first' => 'first', 'last' => 'last', 'played' => 'played', 'wins' => 'wins', 'draws' => 'draws', 'losses' => 'losses'];

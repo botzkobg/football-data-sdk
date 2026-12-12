@@ -8,63 +8,57 @@ class MatchSummary implements AdditionalPropertiesInterface
 {
     use AdditionalAndPatternProperties;
     /**
-     * @var AreaSummary|null
+     * @var AreaSummary
      */
-    public ?AreaSummary $area;
+    public AreaSummary $area;
     /**
-     * @var CompetitionSummary|null
+     * @var CompetitionSummary
      */
-    public ?CompetitionSummary $competition;
+    public CompetitionSummary $competition;
     /**
-     * @var Season|null
+     * @var Season
      */
-    public ?Season $season;
+    public Season $season;
     /**
-     * @var int|null
+     * @var int
      */
-    public ?int $id;
+    public int $id;
     /**
-     * @var \DateTime|null
+     * @var \DateTime
      */
-    public ?\DateTime $utcDate;
+    public \DateTime $utcDate;
     /**
-     * Known values: SCHEDULED, TIMED, IN_PLAY, PAUSED, EXTRA_TIME, PENALTY_SHOOTOUT, FINISHED, SUSPENDED, POSTPONED, CANCELLED, AWARDED.
-     *
-     * @var string|null
+     * @var MatchStatus
      */
-    public ?string $status;
+    public MatchStatus $status;
     /**
-     * @var int|null
+     * @var int
      */
-    public ?int $matchday;
+    public int $matchday;
     /**
-     * Known values: FINAL, THIRD_PLACE, SEMI_FINALS, QUARTER_FINALS, LAST_16, LAST_32, LAST_64, ROUND_4, ROUND_3, ROUND_2, ROUND_1, GROUP_STAGE, LEAGUE_STAGE, PRELIMINARY_ROUND, QUALIFICATION, QUALIFICATION_ROUND_1, QUALIFICATION_ROUND_2, QUALIFICATION_ROUND_3, PLAYOFF_ROUND_1, PLAYOFF_ROUND_2, PLAYOFFS, REGULAR_SEASON, CLAUSURA, APERTURA, CHAMPIONSHIP, CHAMPIONSHIP_ROUND, RELEGATION, RELEGATION_ROUND.
-     *
-     * @var string|null
+     * @var Stage
      */
-    public ?string $stage;
+    public Stage $stage;
     /**
-     * Known values: GROUP_A, GROUP_B, GROUP_C, GROUP_D, GROUP_E, GROUP_F, GROUP_G, GROUP_H, GROUP_I, GROUP_J, GROUP_K, GROUP_L.
-     *
-     * @var string|null
+     * @var Group|null
      */
-    public ?string $group;
+    public ?Group $group;
     /**
-     * @var \DateTime|null
+     * @var \DateTime
      */
-    public ?\DateTime $lastUpdated;
+    public \DateTime $lastUpdated;
     /**
-     * @var TeamSummary|null
+     * @var TeamSummary
      */
-    public ?TeamSummary $homeTeam;
+    public TeamSummary $homeTeam;
     /**
-     * @var TeamSummary|null
+     * @var TeamSummary
      */
-    public ?TeamSummary $awayTeam;
+    public TeamSummary $awayTeam;
     /**
-     * @var Score|null
+     * @var Score
      */
-    public ?Score $score;
+    public Score $score;
     /**
      * @var OddsAvailable|OddsUnavailable|null
      */
