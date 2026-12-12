@@ -1,0 +1,9 @@
+{
+  "id": 2000,
+  "name": "Afghanistan",
+  "code": "AFG",
+  "flag": null,
+  "parentAreaId": 2014,
+  "parentArea": "Asia",
+  "childAreas": []
+}

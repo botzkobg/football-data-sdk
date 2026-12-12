@@ -1,0 +1,112 @@
+{
+  "count": 13,
+  "filters": {
+    "client": "Terry"
+  },
+  "competitions": [
+    {
+      "id": 2013,
+      "area": {
+        "id": 2032,
+        "name": "Brazil",
+        "code": "BRA",
+        "flag": "https://crests.football-data.org/764.svg"
+      },
+      "name": "Campeonato Brasileiro Série A",
+      "code": "BSA",
+      "type": "LEAGUE",
+      "emblem": "https://crests.football-data.org/bsa.png",
+      "plan": "TIER_ONE",
+      "currentSeason": {
+        "id": 2474,
+        "startDate": "2026-01-28",
+        "endDate": "2026-12-02",
+        "currentMatchday": 38,
+        "winner": null
+      },
+      "numberOfAvailableSeasons": 10,
+      "lastUpdated": "2026-10-31T12:49:16Z"
+    },
+    {
+      "id": 2018,
+      "area": {
+        "id": 2077,
+        "name": "Europe",
+        "code": "EUR",
+        "flag": "https://crests.football-data.org/EUR.svg"
+      },
+      "name": "European Championship",
+      "code": "EC",
+      "type": "CUP",
+      "emblem": "https://crests.football-data.org/ec.png",
+      "plan": "TIER_ONE",
+      "currentSeason": {
+        "id": 1537,
+        "startDate": "2024-06-14",
+        "endDate": "2024-07-14",
+        "currentMatchday": 7,
+        "winner": {
+          "id": 760,
+          "name": "Spain",
+          "shortName": "Spain",
+          "tla": "ESP",
+          "crest": "https://crests.football-data.org/760.svg",
+          "address": "Ramón y Cajal, s/n Las Rozas 28230",
+          "website": "http://www.rfef.es",
+          "founded": 1909,
+          "clubColors": "Red / Blue / Yellow",
+          "venue": null,
+          "lastUpdated": "2026-06-01T09:41:19Z"
+        }
+      },
+      "numberOfAvailableSeasons": 17,
+      "lastUpdated": "2024-09-13T17:04:30Z"
+    },
+    {
+      "id": 2152,
+      "area": {
+        "id": 2220,
+        "name": "South America",
+        "code": "SAM",
+        "flag": "https://crests.football-data.org/CLI.svg"
+      },
+      "name": "Copa Libertadores",
+      "code": "CLI",
+      "type": "CUP",
+      "emblem": "https://crests.football-data.org/CLI.svg",
+      "plan": "TIER_FOUR",
+      "currentSeason": {
+        "id": 2466,
+        "startDate": "2026-02-04",
+        "endDate": "2026-11-28",
+        "currentMatchday": 6,
+        "winner": null
+      },
+      "numberOfAvailableSeasons": 6,
+      "lastUpdated": "2026-05-20T00:07:05Z"
+    },
+    {
+      "id": 2000,
+      "area": {
+        "id": 2267,
+        "name": "World",
+        "code": "INT",
+        "flag": null
+      },
+      "name": "FIFA World Cup",
+      "code": "WC",
+      "type": "CUP",
+      "emblem": "https://crests.football-data.org/wm26.png",
+      "plan": "TIER_ONE",
+      "currentSeason": {
+        "id": 2398,
+        "startDate": "2026-06-11",
+        "endDate": "2026-07-19",
+        "currentMatchday": 3,
+        "winner": null
+      },
+      "numberOfAvailableSeasons": 23,
+      "lastUpdated": "2026-06-24T18:07:13Z"
+    }
+  ]
+}

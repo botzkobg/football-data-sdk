@@ -1,0 +1,38 @@
+{
+    "name": "scorewiz/football-data-sdk",
+    "description": "A PHP SDK for football-data.org API.",
+    "minimum-stability": "stable",
+    "license": "MIT",
+    "config": {
+        "allow-plugins": {
+            "php-http/discovery": true,
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    },
+    "require": {
+        "php": "~8.5.0",
+        "jane-php/open-api-runtime": "^8.1"
+    },
+    "require-dev": {
+        "jane-php/open-api-3-1": "^8.1",
+        "phpunit/phpunit": "^13.5"
+    },
+    "scripts": {
+        "sdk:generate": [
+            "php vendor/bin/jane-openapi generate --config-file jane-openapi.php"
+        ],
+        "test": [
+            "phpunit"
+        ]
+    },
+    "autoload": {
+        "psr-4": {
+            "ScoreWiz\\FootballDataSdk\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ScoreWiz\\FootballDataSdk\\Test\\": "test/"
+        }
+    }
+}

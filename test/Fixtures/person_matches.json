@@ -1,0 +1,88 @@
+{
+  "filters": {
+    "limit": 5,
+    "offset": 0,
+    "competitions": "DFB,BL1,SSL,SC,PD,CDR,SA",
+    "permission": "TIER_ONE"
+  },
+  "resultSet": {
+    "count": 5,
+    "competitions": "SA",
+    "first": "2026-11-01",
+    "last": "2026-12-06"
+  },
+  "aggregations": "As this a CPU intensive operation, this is only available for paid subscriptions.",
+  "person": {
+    "id": 16275,
+    "name": "Djibril Sow",
+    "firstName": "Djibril",
+    "lastName": "Sow",
+    "dateOfBirth": "1997-02-06",
+    "nationality": "Switzerland",
+    "section": "Midfield",
+    "position": null,
+    "shirtNumber": null,
+    "lastUpdated": "2026-06-01T11:16:32Z"
+  },
+  "matches": [
+    {
+      "area": {
+        "id": 2114,
+        "name": "Italy",
+        "code": "ITA",
+        "flag": "https://crests.football-data.org/784.svg"
+      },
+      "competition": {
+        "id": 2019,
+        "name": "Serie A",
+        "code": "SA",
+        "type": "LEAGUE",
+        "emblem": "https://crests.football-data.org/c111.png"
+      },
+      "season": {
+        "id": 2494,
+        "startDate": "2026-08-23",
+        "endDate": "2027-05-30",
+        "currentMatchday": 15,
+        "winner": null
+      },
+      "id": 558499,
+      "utcDate": "2026-12-06T11:30:00Z",
+      "status": "FINISHED",
+      "matchday": 14,
+      "stage": "REGULAR_SEASON",
+      "group": null,
+      "lastUpdated": "2026-12-12T00:20:32Z",
+      "homeTeam": {
+        "id": 107,
+        "name": "Genoa CFC",
+        "shortName": "Genoa",
+        "tla": "GEN",
+        "crest": "https://crests.football-data.org/107.png"
+      },
+      "awayTeam": {
+        "id": 586,
+        "name": "Torino FC",
+        "shortName": "Torino",
+        "tla": "TOR",
+        "crest": "https://crests.football-data.org/586.png"
+      },
+      "score": {
+        "winner": "DRAW",
+        "duration": "REGULAR",
+        "fullTime": {
+          "home": 2,
+          "away": 2
+        },
+        "halfTime": {
+          "home": 1,
+          "away": 1
+        }
+      },
+      "odds": {
+        "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+      },
+      "referees": []
+    }
+  ]
+}

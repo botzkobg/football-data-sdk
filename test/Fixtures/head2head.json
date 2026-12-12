@@ -1,0 +1,28 @@
+{
+  "filters": {
+    "limit": "15",
+    "permission": "TIER_ONE"
+  },
+  "resultSet": {
+    "count": 0
+  },
+  "aggregates": {
+    "numberOfMatches": 4,
+    "totalGoals": 7,
+    "homeTeam": {
+      "id": 60,
+      "name": "Bolton Wanderers FC",
+      "wins": 0,
+      "draws": 2,
+      "losses": 0
+    },
+    "awayTeam": {
+      "id": 404,
+      "name": "Wrexham AFC",
+      "wins": 0,
+      "draws": 2,
+      "losses": 0
+    }
+  },
+  "matches": []
+}
