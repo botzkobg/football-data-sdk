@@ -215,6 +215,37 @@ final class CompetitionEndpointsTest extends ApiTestCase
         self::assertNull($competition->code);
     }
 
+    /**
+     * Hand-built fixture in the API's shape: the competition summary, on the response and on each
+     * match, has no code.
+     */
+    public function testGetCompetitionMatchesWithoutCompetitionCode(): void
+    {
+        $response = $this->clientReturning('competition_matches_without_code.json')->getCompetitionMatches('2080');
+
+        $this->assertRequested('https://api.football-data.org/v4/competitions/2080/matches');
+        self::assertSame(2080, $response->competition->id);
+        self::assertNull($response->competition->code);
+
+        $match = $response->matches[0];
+        self::assertSame(2080, $match->competition->id);
+        self::assertSame('DFL Supercup', $match->competition->name);
+        self::assertNull($match->competition->code);
+    }
+
+    /**
+     * Hand-built fixture in the API's shape: a competition with no current season.
+     */
+    public function testGetCompetitionWithoutCurrentSeason(): void
+    {
+        $competition = $this->clientReturning('competition_without_current_season.json')->getCompetition('DFL');
+
+        $this->assertRequested('https://api.football-data.org/v4/competitions/DFL');
+        self::assertSame('DFL Supercup', $competition->name);
+        self::assertNull($competition->currentSeason);
+        self::assertCount(1, $competition->seasons);
+    }
+
     public function testGetCompetitionTeams(): void
     {
         $response = $this->clientReturning('competition_teams.json')->getCompetitionTeams('PL', ['season' => 2026]);

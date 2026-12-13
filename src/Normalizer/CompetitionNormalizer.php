@@ -95,22 +95,32 @@ class CompetitionNormalizer implements DenormalizerInterface, NormalizerInterfac
             $object->plan = null;
             unset($data['plan']);
         }
-        if (\array_key_exists('currentSeason', $data)) {
-            $object->currentSeason = $this->denormalizer->denormalize($data['currentSeason'], \ScoreWiz\FootballDataSdk\Model\Season::class, 'json', $context);
+        if (\array_key_exists('currentSeason', $data) && $data['currentSeason'] !== null) {
+            $value_3 = $data['currentSeason'];
+            if (is_array($data['currentSeason']) and \array_key_exists('id', $data['currentSeason']) and \array_key_exists('startDate', $data['currentSeason']) and \array_key_exists('endDate', $data['currentSeason']) and \array_key_exists('currentMatchday', $data['currentSeason']) and \array_key_exists('winner', $data['currentSeason'])) {
+                $value_3 = $this->denormalizer->denormalize($data['currentSeason'], \ScoreWiz\FootballDataSdk\Model\Season::class, 'json', $context);
+            } elseif (is_null($data['currentSeason'])) {
+                $value_3 = $data['currentSeason'];
+            }
+            $object->currentSeason = $value_3;
+            unset($data['currentSeason']);
+        }
+        elseif (\array_key_exists('currentSeason', $data)) {
+            $object->currentSeason = null;
             unset($data['currentSeason']);
         }
         if (\array_key_exists('numberOfAvailableSeasons', $data)) {
-            $value_3 = $data['numberOfAvailableSeasons'];
+            $value_4 = $data['numberOfAvailableSeasons'];
             if (is_int($data['numberOfAvailableSeasons'])) {
-                $value_3 = $data['numberOfAvailableSeasons'];
+                $value_4 = $data['numberOfAvailableSeasons'];
             }
-            $object->numberOfAvailableSeasons = $value_3;
+            $object->numberOfAvailableSeasons = $value_4;
             unset($data['numberOfAvailableSeasons']);
         }
         if (\array_key_exists('seasons', $data)) {
             $values = [];
-            foreach ($data['seasons'] as $value_4) {
-                $values[] = $this->denormalizer->denormalize($value_4, \ScoreWiz\FootballDataSdk\Model\Season::class, 'json', $context);
+            foreach ($data['seasons'] as $value_5) {
+                $values[] = $this->denormalizer->denormalize($value_5, \ScoreWiz\FootballDataSdk\Model\Season::class, 'json', $context);
             }
             $object->seasons = $values;
             unset($data['seasons']);
@@ -123,9 +133,9 @@ class CompetitionNormalizer implements DenormalizerInterface, NormalizerInterfac
             $object->lastUpdated = $date;
             unset($data['lastUpdated']);
         }
-        foreach ($data as $key => $value_5) {
+        foreach ($data as $key => $value_6) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_5;
+                $object[$key] = $value_6;
             }
         }
         return $object;
@@ -163,19 +173,25 @@ class CompetitionNormalizer implements DenormalizerInterface, NormalizerInterfac
             }
             $dataArray['plan'] = $value_2;
         }
-        $normalized_1 = $data->currentSeason === null ? null : $this->normalizer->normalize($data->currentSeason, 'json', $context);
-        $dataArray['currentSeason'] = \is_iterable($normalized_1) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized_1) : $normalized_1;
+        $value_3 = $data->currentSeason;
+        if (is_object($data->currentSeason)) {
+            $normalized_1 = $this->normalizer->normalize($data->currentSeason, 'json', $context);
+            $value_3 = \is_iterable($normalized_1) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized_1) : $normalized_1;
+        } elseif (is_null($data->currentSeason)) {
+            $value_3 = $data->currentSeason;
+        }
+        $dataArray['currentSeason'] = $value_3;
         if (array_key_exists('numberOfAvailableSeasons', get_object_vars($data)) && null !== ($data->numberOfAvailableSeasons ?? null)) {
-            $value_3 = $data->numberOfAvailableSeasons;
+            $value_4 = $data->numberOfAvailableSeasons;
             if (is_int($data->numberOfAvailableSeasons)) {
-                $value_3 = $data->numberOfAvailableSeasons;
+                $value_4 = $data->numberOfAvailableSeasons;
             }
-            $dataArray['numberOfAvailableSeasons'] = $value_3;
+            $dataArray['numberOfAvailableSeasons'] = $value_4;
         }
         if (array_key_exists('seasons', get_object_vars($data)) && null !== ($data->seasons ?? null)) {
             $values = [];
-            foreach ($data->seasons as $value_4) {
-                $normalized_2 = $value_4 === null ? null : $this->normalizer->normalize($value_4, 'json', $context);
+            foreach ($data->seasons as $value_5) {
+                $normalized_2 = $value_5 === null ? null : $this->normalizer->normalize($value_5, 'json', $context);
                 $values[] = \is_iterable($normalized_2) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized_2) : $normalized_2;
             }
             $dataArray['seasons'] = $values;
@@ -183,9 +199,9 @@ class CompetitionNormalizer implements DenormalizerInterface, NormalizerInterfac
         if (array_key_exists('lastUpdated', get_object_vars($data)) && null !== ($data->lastUpdated ?? null)) {
             $dataArray['lastUpdated'] = $data->lastUpdated->format('Y-m-d\TH:i:sP');
         }
-        foreach ($data->additionalPropertyEntries() as $key => $value_5) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_6) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_5;
+                $dataArray[$key] = $value_6;
             }
         }
         return $dataArray;

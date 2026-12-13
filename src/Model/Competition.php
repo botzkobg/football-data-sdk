@@ -36,9 +36,9 @@ class Competition implements AdditionalPropertiesInterface
      */
     public ?CompetitionPlan $plan;
     /**
-     * @var Season
+     * @var Season|null
      */
-    public Season $currentSeason;
+    public ?Season $currentSeason;
     /**
      * @var int
      */

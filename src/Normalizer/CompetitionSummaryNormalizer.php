@@ -45,8 +45,18 @@ class CompetitionSummaryNormalizer implements DenormalizerInterface, NormalizerI
             $object->name = $data['name'];
             unset($data['name']);
         }
-        if (\array_key_exists('code', $data)) {
-            $object->code = $data['code'];
+        if (\array_key_exists('code', $data) && $data['code'] !== null) {
+            $value = $data['code'];
+            if (is_string($data['code'])) {
+                $value = $data['code'];
+            } elseif (is_null($data['code'])) {
+                $value = $data['code'];
+            }
+            $object->code = $value;
+            unset($data['code']);
+        }
+        elseif (\array_key_exists('code', $data)) {
+            $object->code = null;
             unset($data['code']);
         }
         if (\array_key_exists('type', $data)) {
@@ -54,22 +64,22 @@ class CompetitionSummaryNormalizer implements DenormalizerInterface, NormalizerI
             unset($data['type']);
         }
         if (\array_key_exists('emblem', $data) && $data['emblem'] !== null) {
-            $value = $data['emblem'];
+            $value_1 = $data['emblem'];
             if (is_string($data['emblem'])) {
-                $value = $data['emblem'];
+                $value_1 = $data['emblem'];
             } elseif (is_null($data['emblem'])) {
-                $value = $data['emblem'];
+                $value_1 = $data['emblem'];
             }
-            $object->emblem = $value;
+            $object->emblem = $value_1;
             unset($data['emblem']);
         }
         elseif (\array_key_exists('emblem', $data)) {
             $object->emblem = null;
             unset($data['emblem']);
         }
-        foreach ($data as $key => $value_1) {
+        foreach ($data as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_1;
+                $object[$key] = $value_2;
             }
         }
         return $object;
@@ -79,18 +89,24 @@ class CompetitionSummaryNormalizer implements DenormalizerInterface, NormalizerI
         $dataArray = [];
         $dataArray['id'] = $data->id;
         $dataArray['name'] = $data->name;
-        $dataArray['code'] = $data->code;
-        $dataArray['type'] = $data->type->value;
-        $value = $data->emblem;
-        if (is_string($data->emblem)) {
-            $value = $data->emblem;
-        } elseif (is_null($data->emblem)) {
-            $value = $data->emblem;
+        $value = $data->code;
+        if (is_string($data->code)) {
+            $value = $data->code;
+        } elseif (is_null($data->code)) {
+            $value = $data->code;
         }
-        $dataArray['emblem'] = $value;
-        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
+        $dataArray['code'] = $value;
+        $dataArray['type'] = $data->type->value;
+        $value_1 = $data->emblem;
+        if (is_string($data->emblem)) {
+            $value_1 = $data->emblem;
+        } elseif (is_null($data->emblem)) {
+            $value_1 = $data->emblem;
+        }
+        $dataArray['emblem'] = $value_1;
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_1;
+                $dataArray[$key] = $value_2;
             }
         }
         return $dataArray;
