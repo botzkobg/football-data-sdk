@@ -1494,7 +1494,8 @@
           "LEAGUE",
           "LEAGUE_CUP",
           "CUP",
-          "PLAYOFFS"
+          "PLAYOFFS",
+          "SUPER_CUP"
         ]
       },
       "CompetitionPlan": {

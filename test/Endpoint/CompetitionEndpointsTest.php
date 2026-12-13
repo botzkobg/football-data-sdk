@@ -47,6 +47,17 @@ final class CompetitionEndpointsTest extends ApiTestCase
         self::assertNull($response->competitions[3]->area->flag);
     }
 
+    /**
+     * Hand-built fixture in the API's shape: the live API lists super cups with type SUPER_CUP.
+     */
+    public function testListCompetitionsWithASuperCup(): void
+    {
+        $response = $this->clientReturning('competitions_super_cup.json')->listCompetitions();
+
+        $this->assertRequested('https://api.football-data.org/v4/competitions');
+        self::assertSame(CompetitionType::SuperCup, $response->competitions[0]->type);
+    }
+
     public function testGetCompetition(): void
     {
         $competition = $this->clientReturning('competition.json')->getCompetition('PL');

@@ -67,7 +67,7 @@ class GetCompetitionScorersResponseNormalizer implements DenormalizerInterface, 
         }
         if (\array_key_exists('competition', $data) && $data['competition'] !== null) {
             $value_2 = $data['competition'];
-            if (is_array($data['competition']) and \array_key_exists('id', $data['competition']) and \array_key_exists('name', $data['competition']) and \array_key_exists('code', $data['competition']) and (\array_key_exists('type', $data['competition']) and ($data['competition']['type'] == 'LEAGUE' or $data['competition']['type'] == 'LEAGUE_CUP' or $data['competition']['type'] == 'CUP' or $data['competition']['type'] == 'PLAYOFFS')) and \array_key_exists('emblem', $data['competition'])) {
+            if (is_array($data['competition']) and \array_key_exists('id', $data['competition']) and \array_key_exists('name', $data['competition']) and \array_key_exists('code', $data['competition']) and (\array_key_exists('type', $data['competition']) and ($data['competition']['type'] == 'LEAGUE' or $data['competition']['type'] == 'LEAGUE_CUP' or $data['competition']['type'] == 'CUP' or $data['competition']['type'] == 'PLAYOFFS' or $data['competition']['type'] == 'SUPER_CUP')) and \array_key_exists('emblem', $data['competition'])) {
                 $value_2 = $this->denormalizer->denormalize($data['competition'], \ScoreWiz\FootballDataSdk\Model\CompetitionSummary::class, 'json', $context);
             } elseif (is_null($data['competition'])) {
                 $value_2 = $data['competition'];

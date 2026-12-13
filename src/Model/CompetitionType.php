@@ -8,4 +8,5 @@ enum CompetitionType : string
     case LeagueCup = 'LEAGUE_CUP';
     case Cup = 'CUP';
     case Playoffs = 'PLAYOFFS';
+    case SuperCup = 'SUPER_CUP';
 }
