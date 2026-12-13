@@ -20,9 +20,9 @@ class Competition implements AdditionalPropertiesInterface
      */
     public string $name;
     /**
-     * @var string
+     * @var string|null
      */
-    public string $code;
+    public ?string $code;
     /**
      * @var CompetitionType
      */

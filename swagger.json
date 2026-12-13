@@ -1671,7 +1671,10 @@
             "type": "string"
           },
           "code": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "type": {
             "$ref": "#/components/schemas/CompetitionType"

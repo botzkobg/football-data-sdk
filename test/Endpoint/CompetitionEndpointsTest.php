@@ -202,6 +202,19 @@ final class CompetitionEndpointsTest extends ApiTestCase
         self::assertNull($competition->currentSeason->currentMatchday);
     }
 
+    /**
+     * Hand-built fixture in the API's shape: a competition without a code.
+     */
+    public function testGetCompetitionWithoutCode(): void
+    {
+        $competition = $this->clientReturning('competition_without_code.json')->getCompetition('2080');
+
+        $this->assertRequested('https://api.football-data.org/v4/competitions/2080');
+        self::assertSame(2080, $competition->id);
+        self::assertSame('DFL Supercup', $competition->name);
+        self::assertNull($competition->code);
+    }
+
     public function testGetCompetitionTeams(): void
     {
         $response = $this->clientReturning('competition_teams.json')->getCompetitionTeams('PL', ['season' => 2026]);

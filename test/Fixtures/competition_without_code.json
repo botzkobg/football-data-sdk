@@ -1,0 +1,30 @@
+{
+  "area": {
+    "id": 2088,
+    "name": "Germany",
+    "code": "DEU",
+    "flag": "https://crests.football-data.org/759.svg"
+  },
+  "id": 2080,
+  "name": "DFL Supercup",
+  "code": null,
+  "type": "SUPER_CUP",
+  "emblem": null,
+  "currentSeason": {
+    "id": 2611,
+    "startDate": "2026-08-15",
+    "endDate": "2026-08-15",
+    "currentMatchday": null,
+    "winner": null
+  },
+  "seasons": [
+    {
+      "id": 2611,
+      "startDate": "2026-08-15",
+      "endDate": "2026-08-15",
+      "currentMatchday": null,
+      "winner": null
+    }
+  ],
+  "lastUpdated": "2026-08-16T08:00:00Z"
+}
