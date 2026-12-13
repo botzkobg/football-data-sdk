@@ -130,6 +130,67 @@ final class CompetitionEndpointsTest extends ApiTestCase
         self::assertSame(Stage::LeagueStage, $response->matches[0]->stage);
     }
 
+    /**
+     * Hand-built fixture in the API's shape: a final whose teams are not decided yet comes with
+     * every team field null, no matchday and no score.
+     */
+    public function testGetCompetitionMatchesWithTeamsNotKnownYet(): void
+    {
+        $response = $this->clientReturning('competition_matches_cl_final.json')
+            ->getCompetitionMatches('CL', ['stage' => 'FINAL']);
+
+        $this->assertRequested('https://api.football-data.org/v4/competitions/CL/matches?stage=FINAL');
+        $final = $response->matches[0];
+        self::assertSame(Stage::Final, $final->stage);
+        self::assertSame(MatchStatus::Timed, $final->status);
+        self::assertNull($final->matchday);
+        self::assertNull($final->score->winner);
+
+        foreach ([$final->homeTeam, $final->awayTeam] as $team) {
+            self::assertInstanceOf(TeamSummary::class, $team);
+            self::assertNull($team->id);
+            self::assertNull($team->name);
+            self::assertNull($team->shortName);
+            self::assertNull($team->tla);
+            self::assertNull($team->crest);
+        }
+    }
+
+    /**
+     * Hand-built fixture in the API's shape: a small club in a domestic cup has a name but no tla or crest.
+     */
+    public function testGetCompetitionMatchesWithASmallTeamWithoutTlaOrCrest(): void
+    {
+        $response = $this->clientReturning('competition_matches_cdr.json')
+            ->getCompetitionMatches('CDR', ['stage' => 'ROUND_1']);
+
+        $this->assertRequested('https://api.football-data.org/v4/competitions/CDR/matches?stage=ROUND_1');
+        $match = $response->matches[0];
+        self::assertNull($match->matchday);
+
+        self::assertSame(10931, $match->homeTeam->id);
+        self::assertSame('CD Utrillas', $match->homeTeam->name);
+        self::assertSame('Utrillas', $match->homeTeam->shortName);
+        self::assertNull($match->homeTeam->tla);
+        self::assertNull($match->homeTeam->crest);
+
+        self::assertSame('BET', $match->awayTeam->tla);
+        self::assertSame('https://crests.football-data.org/90.png', $match->awayTeam->crest);
+    }
+
+    /**
+     * Hand-built fixture in the API's shape: a competition without an emblem.
+     */
+    public function testGetCompetitionWithoutEmblem(): void
+    {
+        $competition = $this->clientReturning('competition_cdr.json')->getCompetition('CDR');
+
+        $this->assertRequested('https://api.football-data.org/v4/competitions/CDR');
+        self::assertSame('Copa del Rey', $competition->name);
+        self::assertNull($competition->emblem);
+        self::assertNull($competition->currentSeason->currentMatchday);
+    }
+
     public function testGetCompetitionTeams(): void
     {
         $response = $this->clientReturning('competition_teams.json')->getCompetitionTeams('PL', ['season' => 2026]);

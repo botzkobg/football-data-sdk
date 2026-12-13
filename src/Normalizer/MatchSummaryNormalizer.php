@@ -65,8 +65,18 @@ class MatchSummaryNormalizer implements DenormalizerInterface, NormalizerInterfa
             $object->status = \ScoreWiz\FootballDataSdk\Model\MatchStatus::from($data['status']);
             unset($data['status']);
         }
-        if (\array_key_exists('matchday', $data)) {
-            $object->matchday = $data['matchday'];
+        if (\array_key_exists('matchday', $data) && $data['matchday'] !== null) {
+            $value = $data['matchday'];
+            if (is_int($data['matchday'])) {
+                $value = $data['matchday'];
+            } elseif (is_null($data['matchday'])) {
+                $value = $data['matchday'];
+            }
+            $object->matchday = $value;
+            unset($data['matchday']);
+        }
+        elseif (\array_key_exists('matchday', $data)) {
+            $object->matchday = null;
             unset($data['matchday']);
         }
         if (\array_key_exists('stage', $data)) {
@@ -74,13 +84,13 @@ class MatchSummaryNormalizer implements DenormalizerInterface, NormalizerInterfa
             unset($data['stage']);
         }
         if (\array_key_exists('group', $data) && $data['group'] !== null) {
-            $value = $data['group'];
+            $value_1 = $data['group'];
             if (is_string($data['group'])) {
-                $value = \ScoreWiz\FootballDataSdk\Model\Group::from($data['group']);
+                $value_1 = \ScoreWiz\FootballDataSdk\Model\Group::from($data['group']);
             } elseif (is_null($data['group'])) {
-                $value = $data['group'];
+                $value_1 = $data['group'];
             }
-            $object->group = $value;
+            $object->group = $value_1;
             unset($data['group']);
         }
         elseif (\array_key_exists('group', $data)) {
@@ -108,15 +118,15 @@ class MatchSummaryNormalizer implements DenormalizerInterface, NormalizerInterfa
             unset($data['score']);
         }
         if (\array_key_exists('odds', $data) && $data['odds'] !== null) {
-            $value_1 = $data['odds'];
+            $value_2 = $data['odds'];
             if (is_array($data['odds']) and \array_key_exists('homeWin', $data['odds']) and \array_key_exists('draw', $data['odds']) and \array_key_exists('awayWin', $data['odds'])) {
-                $value_1 = $this->denormalizer->denormalize($data['odds'], \ScoreWiz\FootballDataSdk\Model\OddsAvailable::class, 'json', $context);
+                $value_2 = $this->denormalizer->denormalize($data['odds'], \ScoreWiz\FootballDataSdk\Model\OddsAvailable::class, 'json', $context);
             } elseif (is_array($data['odds']) and \array_key_exists('msg', $data['odds'])) {
-                $value_1 = $this->denormalizer->denormalize($data['odds'], \ScoreWiz\FootballDataSdk\Model\OddsUnavailable::class, 'json', $context);
+                $value_2 = $this->denormalizer->denormalize($data['odds'], \ScoreWiz\FootballDataSdk\Model\OddsUnavailable::class, 'json', $context);
             } elseif (is_null($data['odds'])) {
-                $value_1 = $data['odds'];
+                $value_2 = $data['odds'];
             }
-            $object->odds = $value_1;
+            $object->odds = $value_2;
             unset($data['odds']);
         }
         elseif (\array_key_exists('odds', $data)) {
@@ -125,8 +135,8 @@ class MatchSummaryNormalizer implements DenormalizerInterface, NormalizerInterfa
         }
         if (\array_key_exists('referees', $data) && $data['referees'] !== null) {
             $values = [];
-            foreach ($data['referees'] as $value_2) {
-                $values[] = $this->denormalizer->denormalize($value_2, \ScoreWiz\FootballDataSdk\Model\Referee::class, 'json', $context);
+            foreach ($data['referees'] as $value_3) {
+                $values[] = $this->denormalizer->denormalize($value_3, \ScoreWiz\FootballDataSdk\Model\Referee::class, 'json', $context);
             }
             $object->referees = $values;
             unset($data['referees']);
@@ -135,9 +145,9 @@ class MatchSummaryNormalizer implements DenormalizerInterface, NormalizerInterfa
             $object->referees = null;
             unset($data['referees']);
         }
-        foreach ($data as $key => $value_3) {
+        foreach ($data as $key => $value_4) {
             if (preg_match('/.*/', (string) $key)) {
-                $object[$key] = $value_3;
+                $object[$key] = $value_4;
             }
         }
         return $object;
@@ -167,19 +177,25 @@ class MatchSummaryNormalizer implements DenormalizerInterface, NormalizerInterfa
             $dataArray['status'] = $data->status->value;
         }
         if (array_key_exists('matchday', get_object_vars($data)) && null !== ($data->matchday ?? null)) {
-            $dataArray['matchday'] = $data->matchday;
+            $value = $data->matchday;
+            if (is_int($data->matchday)) {
+                $value = $data->matchday;
+            } elseif (is_null($data->matchday)) {
+                $value = $data->matchday;
+            }
+            $dataArray['matchday'] = $value;
         }
         if (array_key_exists('stage', get_object_vars($data)) && null !== ($data->stage ?? null)) {
             $dataArray['stage'] = $data->stage->value;
         }
         if (array_key_exists('group', get_object_vars($data)) && null !== ($data->group ?? null)) {
-            $value = $data->group;
+            $value_1 = $data->group;
             if ($data->group instanceof \ScoreWiz\FootballDataSdk\Model\Group) {
-                $value = $data->group->value;
+                $value_1 = $data->group->value;
             } elseif (is_null($data->group)) {
-                $value = $data->group;
+                $value_1 = $data->group;
             }
-            $dataArray['group'] = $value;
+            $dataArray['group'] = $value_1;
         }
         if (array_key_exists('lastUpdated', get_object_vars($data)) && null !== ($data->lastUpdated ?? null)) {
             $dataArray['lastUpdated'] = $data->lastUpdated->format('Y-m-d\TH:i:sP');
@@ -197,29 +213,29 @@ class MatchSummaryNormalizer implements DenormalizerInterface, NormalizerInterfa
             $dataArray['score'] = \is_iterable($normalized_5) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized_5) : $normalized_5;
         }
         if (array_key_exists('odds', get_object_vars($data)) && null !== ($data->odds ?? null)) {
-            $value_1 = $data->odds;
+            $value_2 = $data->odds;
             if (is_object($data->odds)) {
                 $normalized_6 = $this->normalizer->normalize($data->odds, 'json', $context);
-                $value_1 = \is_iterable($normalized_6) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized_6) : $normalized_6;
+                $value_2 = \is_iterable($normalized_6) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized_6) : $normalized_6;
             } elseif (is_object($data->odds)) {
                 $normalized_7 = $this->normalizer->normalize($data->odds, 'json', $context);
-                $value_1 = \is_iterable($normalized_7) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized_7) : $normalized_7;
+                $value_2 = \is_iterable($normalized_7) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized_7) : $normalized_7;
             } elseif (is_null($data->odds)) {
-                $value_1 = $data->odds;
+                $value_2 = $data->odds;
             }
-            $dataArray['odds'] = $value_1;
+            $dataArray['odds'] = $value_2;
         }
         if (array_key_exists('referees', get_object_vars($data)) && null !== ($data->referees ?? null)) {
             $values = [];
-            foreach ($data->referees as $value_2) {
-                $normalized_8 = $value_2 === null ? null : $this->normalizer->normalize($value_2, 'json', $context);
+            foreach ($data->referees as $value_3) {
+                $normalized_8 = $value_3 === null ? null : $this->normalizer->normalize($value_3, 'json', $context);
                 $values[] = \is_iterable($normalized_8) ? new \ScoreWiz\FootballDataSdk\Runtime\JsonObject($normalized_8) : $normalized_8;
             }
             $dataArray['referees'] = $values;
         }
-        foreach ($data->additionalPropertyEntries() as $key => $value_3) {
+        foreach ($data->additionalPropertyEntries() as $key => $value_4) {
             if (preg_match('/.*/', (string) $key)) {
-                $dataArray[$key] = $value_3;
+                $dataArray[$key] = $value_4;
             }
         }
         return $dataArray;

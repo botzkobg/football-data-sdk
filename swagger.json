@@ -1676,7 +1676,10 @@
             "$ref": "#/components/schemas/CompetitionType"
           },
           "emblem": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "plan": {
             "oneOf": [
@@ -1762,21 +1765,42 @@
       },
       "TeamSummary": {
         "type": "object",
+        "description": "Every field is null when the team is not known yet: a match in a later stage (e.g. a knockout round or final) lists its participants as nulls until they are decided. Small teams (e.g. lower-league clubs in a domestic cup) can also come without a tla or crest.",
         "properties": {
           "id": {
-            "type": "integer"
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Null when the team is not known yet: a match in a later stage (e.g. a knockout round or final) whose participants are still to be decided."
           },
           "name": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Null when the team is not known yet: a match in a later stage (e.g. a knockout round or final) whose participants are still to be decided."
           },
           "shortName": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Null when the team is not known yet: a match in a later stage (e.g. a knockout round or final) whose participants are still to be decided."
           },
           "tla": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Null when the team is not known yet: a match in a later stage (e.g. a knockout round or final) whose participants are still to be decided; also for some small teams, which the API lists without one."
           },
           "crest": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Null when the team is not known yet: a match in a later stage (e.g. a knockout round or final) whose participants are still to be decided; also for some small teams, which the API lists without one."
           }
         },
         "required": [
@@ -2550,7 +2574,10 @@
             "$ref": "#/components/schemas/MatchStatus"
           },
           "matchday": {
-            "type": "integer"
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "stage": {
             "$ref": "#/components/schemas/Stage"

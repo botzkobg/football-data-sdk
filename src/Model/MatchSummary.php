@@ -32,9 +32,9 @@ class MatchSummary implements AdditionalPropertiesInterface
      */
     public MatchStatus $status;
     /**
-     * @var int
+     * @var int|null
      */
-    public int $matchday;
+    public ?int $matchday;
     /**
      * @var Stage
      */
@@ -48,10 +48,14 @@ class MatchSummary implements AdditionalPropertiesInterface
      */
     public \DateTime $lastUpdated;
     /**
+     * Every field is null when the team is not known yet: a match in a later stage (e.g. a knockout round or final) lists its participants as nulls until they are decided. Small teams (e.g. lower-league clubs in a domestic cup) can also come without a tla or crest.
+     *
      * @var TeamSummary
      */
     public TeamSummary $homeTeam;
     /**
+     * Every field is null when the team is not known yet: a match in a later stage (e.g. a knockout round or final) lists its participants as nulls until they are decided. Small teams (e.g. lower-league clubs in a domestic cup) can also come without a tla or crest.
+     *
      * @var TeamSummary
      */
     public TeamSummary $awayTeam;

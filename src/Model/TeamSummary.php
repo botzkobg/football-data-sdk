@@ -8,25 +8,35 @@ class TeamSummary implements AdditionalPropertiesInterface
 {
     use AdditionalAndPatternProperties;
     /**
-     * @var int
+     * Null when the team is not known yet: a match in a later stage (e.g. a knockout round or final) whose participants are still to be decided.
+     *
+     * @var int|null
      */
-    public int $id;
+    public ?int $id;
     /**
-     * @var string
+     * Null when the team is not known yet: a match in a later stage (e.g. a knockout round or final) whose participants are still to be decided.
+     *
+     * @var string|null
      */
-    public string $name;
+    public ?string $name;
     /**
-     * @var string
+     * Null when the team is not known yet: a match in a later stage (e.g. a knockout round or final) whose participants are still to be decided.
+     *
+     * @var string|null
      */
-    public string $shortName;
+    public ?string $shortName;
     /**
-     * @var string
+     * Null when the team is not known yet: a match in a later stage (e.g. a knockout round or final) whose participants are still to be decided; also for some small teams, which the API lists without one.
+     *
+     * @var string|null
      */
-    public string $tla;
+    public ?string $tla;
     /**
-     * @var string
+     * Null when the team is not known yet: a match in a later stage (e.g. a knockout round or final) whose participants are still to be decided; also for some small teams, which the API lists without one.
+     *
+     * @var string|null
      */
-    public string $crest;
+    public ?string $crest;
     public function definedProperties(): array
     {
         return ['id' => 'id', 'name' => 'name', 'shortName' => 'shortName', 'tla' => 'tla', 'crest' => 'crest'];

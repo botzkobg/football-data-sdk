@@ -14,7 +14,8 @@ use Symfony\Component\HttpClient\Response\MockResponse;
 /**
  * Runs the generated client against a faked HTTP response loaded from test/Fixtures.
  *
- * The fixtures are real football-data.org v4 responses with long arrays trimmed.
+ * The fixtures are real football-data.org v4 responses with long arrays trimmed. A few are hand-built in
+ * the same shape to cover cases the real ones lack; the tests using them say so in their docblock.
  */
 abstract class ApiTestCase extends TestCase
 {

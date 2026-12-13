@@ -28,9 +28,9 @@ class Competition implements AdditionalPropertiesInterface
      */
     public CompetitionType $type;
     /**
-     * @var string
+     * @var string|null
      */
-    public string $emblem;
+    public ?string $emblem;
     /**
      * @var CompetitionPlan|null
      */
